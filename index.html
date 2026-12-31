@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Agenda Local — Restaurantes, Bares, Discotecas e Eventos na tua cidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0908; --black2:#12100e;
+  --ivory:#f3ede1;
+  --ink:#f7f2e7; --muted:#c9c0ab; --faint:#9a9078;
+  --gold:#c9a45c; --gold2:#e6c98a;
+  --line:rgba(243,237,225,.16); --line-dark:rgba(20,16,10,.16);
+  --ok:#7fb069; --warn:#d9a441;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-weight:300;line-height:1.65;padding-bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+section[id]{scroll-margin-top:76px}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;font-weight:500;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 34px;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:background .25s,color .25s,border-color .25s;border:1px solid transparent}
+.btn-gold{background:var(--gold);color:#171106}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{border-color:rgba(247,242,231,.55);color:var(--ink);background:rgba(10,9,8,.25);backdrop-filter:blur(6px)}
+.btn-line:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn-dark{background:var(--black);color:var(--ivory)}
+.btn-dark:hover{background:#2a241a}
+
+/* Topo preto fino */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(8,7,6,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(243,237,225,.1)}
+.top-in{display:flex;align-items:center;gap:28px;height:58px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:11px}
+.brand svg{flex:none}
+.verificado{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(127,176,105,.65);color:#a8d29a;padding:3px 10px;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;vertical-align:middle}
+.verificado svg{flex:none}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-dark);margin-top:64px}
+.trust .t{padding:34px 28px 8px;border-left:1px solid var(--line-dark)}
+.trust .t:first-child{border-left:0;padding-left:0}
+.trust h3{font-size:1.55rem;margin-bottom:10px}
+.trust p{color:#5c5342;font-size:.97rem}
+.trust a{color:#9a7a35}
+.exemplo{margin-top:64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.exemplo .slot{max-width:430px}
+.light .slot{background:var(--black2);color:var(--ink)}
+@media (max-width:980px){.trust{grid-template-columns:1fr 1fr}.exemplo{grid-template-columns:1fr}}
+@media (max-width:560px){.trust{grid-template-columns:1fr}.trust .t{border-left:0;padding-left:0}}
+.brand span{color:var(--gold2)}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{text-decoration:none;color:var(--muted);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:400;padding:10px 13px;min-height:40px;display:inline-flex;align-items:center}
+.top nav a:hover{color:var(--gold2)}
+.top .aderir{border:1px solid var(--gold);color:var(--gold2);padding:9px 18px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.top .aderir:hover{background:var(--gold);color:#171106}
+
+/* Hero ecrã completo, fundo a passar */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:118px 24px 0}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;will-change:transform,opacity}
+.hero-bg.on{opacity:1}
+.hero-bg.zoom{animation:kenburns 14s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.hero-bg.zoom{animation:none}.hero-bg{transition:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.64) 0%,rgba(8,7,6,.16) 34%,rgba(8,7,6,.3) 58%,rgba(8,7,6,.9) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:940px;margin:auto}
+.city-pick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 26px;margin-bottom:34px}
+.city-pick .lbl{width:100%;letter-spacing:.4em;text-transform:uppercase;font-size:.68rem;color:rgba(247,242,231,.8)}
+.city-pick button{padding:8px 2px;font-size:.84rem;letter-spacing:.26em;text-transform:uppercase;font-weight:400;color:rgba(247,242,231,.75);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.city-pick button:hover{color:#fff}
+.city-pick button[aria-pressed="true"]{color:var(--gold2);border-bottom-color:var(--gold)}
+.city-pick .gps-mini{border:1px solid rgba(247,242,231,.45);padding:8px 16px;font-size:.72rem}
+.city-pick .gps-mini:hover{border-color:var(--gold2);color:var(--gold2)}
+.hero .place{letter-spacing:.42em;text-transform:uppercase;font-size:.74rem;font-weight:500;color:var(--gold2)}
+.hero h1{font-size:clamp(4.2rem,13vw,9.5rem);color:#fff;margin:16px 0 6px;text-shadow:0 4px 60px rgba(0,0,0,.55)}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero .rule{width:72px;height:1px;background:var(--gold);margin:26px auto}
+.hero .lead{font-size:clamp(1rem,2.2vw,1.18rem);color:rgba(247,242,231,.94);max-width:39em;margin:0 auto}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px;width:min(760px,100%);margin-left:auto;margin-right:auto}
+.btn-big{flex:1 1 280px;min-height:78px;padding:16px 30px;flex-direction:column;gap:3px}
+.btn-big .big-t{font-family:"Cormorant Garamond",serif;font-size:2.15rem;font-weight:600;letter-spacing:.03em;text-transform:none;line-height:1}
+.btn-big small{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;opacity:.88}
+.btn-big .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2e5b1e;margin-right:10px;vertical-align:6px}
+.btn-line .live-dot{background:var(--ok)}
+.hero-now{margin-top:30px;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,242,231,.88)}
+.hero-now .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:9px;vertical-align:2px}
+.hero-cats{position:relative;z-index:2;width:100%;max-width:1240px;margin-top:58px;border-top:1px solid rgba(243,237,225,.28);display:grid;grid-template-columns:repeat(6,1fr)}
+.hero-cats button{padding:22px 8px 26px;color:var(--ink);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;font-weight:400;border-left:1px solid rgba(243,237,225,.16);transition:background .25s,color .25s}
+.hero-cats button:first-child{border-left:0}
+.hero-cats button small{display:block;margin-top:5px;font-size:.68rem;letter-spacing:.14em;color:var(--muted);text-transform:none}
+.hero-cats button:hover{background:rgba(10,9,8,.45);color:var(--gold2)}
+
+/* Secções */
+section{padding:110px 0}
+.sec-head{max-width:780px;margin:0 auto 56px;text-align:center}
+.sec-head h2{font-size:clamp(2.6rem,6vw,4.2rem);margin:16px 0 18px}
+.sec-head h2 em{font-style:italic;color:var(--gold2)}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.light{background:var(--ivory);color:#1c1710}
+.light .sec-head p{color:#5c5342}
+.light .eyebrow{color:#9a7a35}
+.light .sec-head h2 em{color:#9a7a35}
+
+/* Cidades */
+.city-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.city-card{position:relative;padding:0;text-align:left;overflow:hidden;border:1px solid var(--line);min-height:400px;display:block;width:100%;text-decoration:none}
+.city-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.city-card:hover img{transform:scale(1.06)}
+.city-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.05) 40%,rgba(8,7,6,.88) 100%)}
+.city-card .cc{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:32px;text-align:center}
+.city-card .cc .nm{font-family:"Cormorant Garamond",serif;font-size:2.15rem;line-height:1.05;color:#fff}
+.city-card .cc .sub{margin-top:8px;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.city-card .cc .go{margin-top:16px;display:inline-block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(247,242,231,.85);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.city-card[aria-pressed="true"]{border-color:var(--gold)}
+.city-card-more{background:linear-gradient(180deg,rgba(201,164,92,.14),rgba(201,164,92,.03));border-color:rgba(201,164,92,.45)}
+.city-card-more::after{display:none}
+.city-card-more .cc{top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px}
+.city-card-more .plus{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3.4rem;line-height:1;color:var(--gold2)}
+.city-card-more .txt2{margin-top:14px;color:var(--muted);font-size:.98rem}
+.city-note{text-align:center;color:var(--muted);margin-top:34px}
+.city-note strong{color:var(--gold2);font-weight:500}
+
+/* GPS */
+.gps{max-width:920px;margin:0 auto;text-align:center;border:1px solid var(--line);padding:58px 40px;background:linear-gradient(180deg,rgba(201,164,92,.07),transparent)}
+.gps h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:14px 0 16px}
+.gps h2 em{font-style:italic;color:var(--gold2)}
+.gps p{color:var(--muted);max-width:41em;margin:0 auto}
+.gps .btn{margin-top:30px}
+.gps-status{margin-top:22px;font-weight:400;color:var(--gold2);min-height:1.6em}
+.nearby{margin-top:18px;display:grid;gap:12px;text-align:left}
+.hub-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+/* Filtros em grelha alinhada: grupos com rótulo, botões todos da mesma largura */
+.filters{display:grid;gap:24px;margin-top:34px}
+.f-group{display:grid;gap:12px}
+.f-lbl{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);text-align:center}
+.f-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.filters button{border:1px solid var(--line);padding:12px 6px;min-height:50px;width:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.08)}
+.filters select{width:100%;min-height:50px;border:1px solid var(--line);padding:12px 8px;color:var(--muted);background:var(--black2);text-align:center;text-align-last:center}
+@media (max-width:640px){
+  .f-row{grid-template-columns:1fr 1fr}
+  .f-cats button:first-child{grid-column:1/-1}
+  .f-estado select{grid-column:1/-1}
+  .filters button{font-size:.72rem;letter-spacing:.12em}
+}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;margin-top:30px}
+.place-card{background:var(--black2);border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column;gap:9px}
+.place-card .tag{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:500}
+.place-card h4{margin:0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.65rem;line-height:1.12}
+.place-card .addr{color:var(--faint);font-size:.92rem}
+.place-card .dist{color:var(--muted);font-size:.95rem}
+.place-card .dist strong{color:var(--gold2);font-weight:500}
+.place-card .oh{color:var(--faint);font-size:.85rem}
+.place-card .links{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+.place-card .links a{color:var(--gold2);text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 0}
+.place-card .links a:hover{text-decoration:underline}
+.src-note{margin-top:22px;color:var(--faint);font-size:.86rem}
+.maps-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.maps-links a{flex:1 1 170px;text-align:center;border:1px solid rgba(201,164,92,.5);color:var(--gold2);text-decoration:none;padding:13px 12px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.maps-links a:hover{background:var(--gold);color:#171106}
+.pending-note{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(217,164,65,.45);padding:18px 20px;margin-top:30px;color:var(--muted);text-align:left}
+.pending-note strong{color:var(--warn);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;white-space:nowrap;padding-top:3px}
+.light .pending-note{border-color:rgba(154,122,53,.5);color:#5c5342}
+.light .pending-note strong{color:#9a7a35}
+input[type="file"]{border:1px dashed var(--line);padding:16px}
+input[type="date"]{color-scheme:dark}
+.foto-prev{max-width:260px;width:100%;display:none;border:1px solid var(--line)}
+.foto-prev.on{display:block}
+.field .hint{color:var(--faint);font-size:.86rem;letter-spacing:0;text-transform:none}
+
+/* Abas */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 34px;margin-bottom:60px;border-bottom:1px solid var(--line)}
+.tab{padding:14px 4px 18px;font-size:.84rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;color:var(--faint);border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--gold2);border-bottom-color:var(--gold)}
+.tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:2px}
+@media (max-width:640px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:0}
+  .tab{padding:15px 6px;margin-bottom:0;text-align:center;border-bottom:1px solid var(--line);font-size:.78rem;letter-spacing:.16em}
+  .tab[aria-selected="true"]{border-bottom:2px solid var(--gold)}
+}
+.panel{display:none}
+.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
+.cat-hero{display:grid;grid-template-columns:1.15fr .85fr;margin-bottom:26px;background:var(--black2);border:1px solid var(--line)}
+.cat-hero img{width:100%;height:100%;object-fit:cover;display:block;min-height:420px}
+.cat-hero .txt{padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.cat-hero h3{font-size:clamp(2.4rem,5vw,3.6rem);margin:14px 0 18px}
+.cat-hero h3 em{font-style:italic;color:var(--gold2)}
+.cat-hero p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.chip{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.chip::before{content:"— ";color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.slot{background:var(--black2);border:1px solid var(--line);padding:38px 32px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s}
+.slot:hover{border-color:rgba(201,164,92,.55)}
+.slot .tag{align-self:flex-start;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:500}
+.slot h4{margin:0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.9rem;line-height:1.12}
+.slot p{color:var(--muted);font-size:.98rem}
+.slot ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.95rem;display:grid;gap:7px}
+.slot ul li::before{content:"— ";color:var(--gold)}
+.slot .meta{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.94rem;color:var(--muted)}
+.slot .meta strong{color:var(--ink);font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:400}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block;flex:none}
+.pill.open i{background:var(--ok)} .pill.closed i{background:#c0564a}
+.slot .btn{margin-top:10px;width:100%}
+.slots-empty{grid-column:1/-1;border:1px solid var(--line);background:var(--black2);padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.slots-empty p{color:var(--muted)}
+.slots-empty strong{color:var(--ink);font-weight:500}
+.slots-empty .btn{flex:none}
+@media (max-width:640px){.slots-empty{flex-direction:column;text-align:center}.slots-empty .btn{width:100%}}
+.empty{max-width:920px;margin:0 auto;text-align:center;border:1px solid var(--line);padding:64px 40px;background:var(--black2)}
+.empty h3{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:18px}
+.empty h3 em{font-style:italic;color:var(--gold2)}
+.empty p{color:var(--muted);max-width:38em;margin:0 auto 16px}
+.empty .btn{margin-top:14px}
+.clock{font-family:"Cormorant Garamond",serif;font-size:5.2rem;line-height:1;color:var(--gold2)}
+
+/* Empresas / proposta */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark)}
+.step{padding:44px 34px 10px;border-left:1px solid var(--line-dark)}
+.step:first-child{border-left:0;padding-left:0}
+.step .n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.6rem;color:#9a7a35;line-height:1}
+.step h3{font-size:1.9rem;margin:18px 0 12px}
+.step p{color:#5c5342}
+.proposal{margin-top:76px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.proposal .ph img{width:100%;height:540px;object-fit:cover;display:block}
+.proposal h3{font-size:clamp(2.4rem,5vw,3.6rem);margin:14px 0 18px}
+.proposal h3 em{font-style:italic;color:#9a7a35}
+.proposal p{color:#5c5342}
+.proposal ul{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:13px}
+.proposal li{display:flex;gap:14px;color:#2c2517}
+.proposal li::before{content:"—";color:#9a7a35}
+.price-box{margin-top:36px;padding-top:28px;border-top:1px solid var(--line-dark)}
+.price-box .big{font-family:"Cormorant Garamond",serif;font-size:2.2rem;color:#1c1710}
+.price-box p{font-size:.98rem;margin:8px 0 24px}
+
+/* Formulário */
+.form-wrap{max-width:920px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 36px}
+.field{display:grid;gap:9px}
+.field.full{grid-column:1/-1}
+label{font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);padding:12px 2px;min-height:48px;width:100%;font-weight:300}
+select option{color:#111}
+textarea{min-height:92px;resize:vertical;border:1px solid var(--line);padding:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.msg-out{margin-top:40px;border:1px solid var(--line);padding:30px;white-space:pre-wrap;color:var(--muted);min-height:150px;background:var(--black2)}
+.form-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.feedback{font-weight:400;color:var(--gold2);min-height:1.6em;margin-top:16px}
+
+/* Site + App */
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:920px;margin:0 auto}
+.info-card{border:1px solid var(--line);padding:42px 34px;background:var(--black2)}
+.info-card .n{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.2rem;color:var(--gold2)}
+.info-card h3{font-size:1.9rem;margin:16px 0 12px}
+.info-card p{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:64px 0 48px;text-align:center}
+footer .brand{font-size:1.8rem}
+footer p{color:var(--faint);max-width:38em;margin:18px auto 0;font-size:.96rem}
+footer a{color:var(--gold2);text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;display:inline-block;margin-top:24px;padding:10px}
+
+/* Barra inferior */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(8,7,6,.94);backdrop-filter:blur(14px);border-top:1px solid rgba(243,237,225,.12);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottom-nav a,.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:11px 4px 9px;text-decoration:none;color:var(--muted);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;min-height:56px}
+.bottom-nav a:hover,.bottom-nav button:hover{color:var(--gold2)}
+.bottom-nav .ic{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--gold2);line-height:1}
+
+@media (min-width:981px){
+  .bottom-nav{display:none}
+  body{padding-bottom:0}
+}
+@media (max-width:980px){
+  .top nav{display:none}
+  .cat-hero,.proposal{grid-template-columns:1fr}
+  .cat-hero img{min-height:300px;max-height:420px}
+  .slots,.info-grid,.results{grid-template-columns:1fr}
+  .city-grid{grid-template-columns:repeat(2,1fr)}
+  .city-card{min-height:320px}
+  .steps{grid-template-columns:1fr}
+  .step{border-left:0;padding:34px 0 6px;border-top:1px solid var(--line-dark)}
+  .step:first-child{border-top:0}
+  .proposal .ph img{height:360px}
+  .hero-cats{grid-template-columns:repeat(3,1fr)}
+  .hero-cats button{border-top:1px solid rgba(243,237,225,.16)}
+  .hero-cats button:nth-child(-n+3){border-top:0}
+  .hero-cats button:nth-child(4){border-left:0}
+}
+.city-search{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:min(680px,100%);margin:18px auto 0}
+.city-search input{flex:1 1 300px;background:rgba(8,7,6,.55);border:1px solid rgba(243,237,225,.45);padding:13px 18px;color:#fff;backdrop-filter:blur(6px)}
+.city-search input::placeholder{color:rgba(247,242,231,.75)}
+.city-search button{border:1px solid var(--gold);color:var(--gold2);padding:12px 22px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(8,7,6,.4)}
+.city-search button:hover{background:var(--gold);color:#171106}
+.hero-bg-tag{position:relative;z-index:2;margin-top:16px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,242,231,.72)}
+.all-cities{max-width:920px;margin:44px auto 0;border:1px solid var(--line);padding:34px 30px;text-align:center;background:linear-gradient(180deg,rgba(201,164,92,.07),transparent)}
+.all-cities h3{font-size:2rem;margin-bottom:10px}
+.all-cities h3 em{font-style:italic;color:var(--gold2)}
+.all-cities p{color:var(--muted)}
+.all-cities .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.all-cities select{flex:1 1 320px;max-width:520px;border:1px solid var(--line);padding:12px 14px;color:var(--ink);background:var(--black2)}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.resumo:empty{display:none}
+.resumo .chip2{border:1px solid var(--line);padding:11px 10px;font-size:.82rem;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.resumo .chip2.wide{grid-column:1/-1}
+.resumo .chip2 strong{color:var(--gold2);font-weight:500}
+.resumo .chip2 .dot2{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.resumo .chip2.ab .dot2{background:var(--ok)} .resumo .chip2.fe .dot2{background:#c0564a}
+/* Cartão compacto Perto de Mim: foto/logótipo pequeno, sem ocupar a lista */
+.place-card{flex-direction:row;gap:16px;padding:16px;align-items:stretch}
+.place-thumb{cursor:pointer;flex:none;width:84px;height:84px;position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.45);background:radial-gradient(120% 120% at 20% 0%,rgba(201,164,92,.28),rgba(201,164,92,.04) 60%),var(--black)}
+.place-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.place-thumb .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2rem;color:var(--gold2)}
+.place-thumb .foto-tag{position:absolute;left:0;right:0;bottom:0;padding:3px 4px;font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:rgba(247,242,231,.85);background:rgba(8,7,6,.72)}
+.place-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.place-card .dist-badge{align-self:flex-start;border:1px solid rgba(201,164,92,.55);color:var(--gold2);padding:3px 10px;font-size:.82rem;font-weight:500;letter-spacing:.04em}
+.place-card .links{margin-top:auto;padding-top:10px}
+.results{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.results{grid-template-columns:1fr}}
+/* Espaço reservado para foto da empresa (categorias/eventos) */
+.slot{padding:0;overflow:hidden}
+.slot-body{padding:32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.slot-photo{height:190px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(130% 140% at 15% 0%,rgba(201,164,92,.30),rgba(201,164,92,.03) 55%),linear-gradient(160deg,#1b1610,#0a0908)}
+.slot-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.slot-photo .mono{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:20px}
+.slot-photo .mono .ini{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3rem;line-height:1;color:var(--gold2)}
+.slot-photo .mono .cap{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.slot-photo .dist-badge{position:absolute;top:14px;right:14px;background:rgba(8,7,6,.78);border:1px solid rgba(201,164,92,.6);color:var(--gold2);padding:4px 11px;font-size:.82rem;font-weight:500}
+.cat-hero figure{margin:0;position:relative}
+.cat-hero figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(247,242,231,.85);background:linear-gradient(180deg,transparent,rgba(8,7,6,.82))}
+.place-card .abrir{background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
+.place-card .abrir:hover h4{color:var(--gold2)}
+.place-thumb button{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
+.detalhe{position:fixed;inset:0;z-index:90;background:var(--black);overflow-y:auto;display:none}
+.detalhe.on{display:block}
+.detalhe-in{max-width:1040px;margin:0 auto;padding:28px 24px calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.detalhe-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.detalhe-top .voltar{border:1px solid var(--line);padding:11px 20px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.detalhe-top .voltar:hover{border-color:var(--gold);color:var(--gold2)}
+.detalhe-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.detalhe-logo{flex:none;width:104px;height:104px;position:relative;overflow:hidden;border:1px solid rgba(201,164,92,.55);background:radial-gradient(120% 120% at 20% 0%,rgba(201,164,92,.3),rgba(201,164,92,.04) 60%),var(--black2)}
+.detalhe-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.detalhe-logo .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.6rem;color:var(--gold2)}
+.detalhe-head h2{font-size:clamp(2.4rem,6vw,4rem)}
+.detalhe-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:34px}
+.detalhe-card{border:1px solid var(--line);background:var(--black2);padding:30px}
+.detalhe-card h3{font-size:1.9rem;margin-bottom:14px}
+.detalhe-card h3 em{font-style:italic;color:var(--gold2)}
+.detalhe-card p,.detalhe-card li{color:var(--muted)}
+.detalhe-card ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.detalhe-card ul li::before{content:"— ";color:var(--gold)}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.galeria .g{height:170px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(130% 140% at 15% 0%,rgba(201,164,92,.28),rgba(201,164,92,.03) 55%),linear-gradient(160deg,#1b1610,#0a0908)}
+.galeria .g img{width:100%;height:100%;object-fit:cover;display:block}
+.galeria .g .cap{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:rgba(247,242,231,.85);background:rgba(8,7,6,.72)}
+.galeria .g .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.4rem;color:var(--gold2)}
+.vip-lock{border:1px solid rgba(201,164,92,.55);background:linear-gradient(180deg,rgba(201,164,92,.1),transparent)}
+.vip-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold2);padding:4px 12px;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+.detalhe-acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+@media (max-width:820px){.detalhe-grid{grid-template-columns:1fr}.galeria{grid-template-columns:1fr 1fr}.galeria .g{height:140px}}
+.reserva-box{max-width:920px;margin:0 auto;border:1px solid rgba(201,164,92,.5);padding:44px 40px;background:linear-gradient(180deg,rgba(201,164,92,.08),transparent)}
+.reserva-local{font-family:"Cormorant Garamond",serif;font-size:2.1rem;line-height:1.1;color:var(--gold2)}
+.reserva-estado{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(217,164,65,.6);color:var(--warn);padding:7px 14px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;margin-top:14px}
+.reserva-estado i{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+@media (max-width:560px){.reserva-box{padding:34px 24px}}
+@media (max-width:560px){
+  .place-thumb{width:68px;height:68px}
+  .slot-body{padding:26px 24px}
+  .slot-photo{height:160px}
+}
+@media (max-width:560px){
+  .brand{font-size:1.12rem;letter-spacing:.08em;gap:8px}
+  .brand svg{width:24px;height:24px}
+  .top-in{gap:14px}
+  .top .aderir{padding:8px 13px}
+  .wrap{padding:0 20px}
+  section{padding:76px 0}
+  .form-grid{grid-template-columns:1fr}
+  .gps,.empty{padding:44px 24px}
+  .cat-hero .txt{padding:38px 26px}
+  .hero{padding-top:100px}
+  .hero-cats button{font-size:.7rem;letter-spacing:.16em;padding:18px 4px 20px}
+  .btn{padding:15px 24px}
+  .city-grid{gap:12px}
+  .city-card{min-height:236px}
+  .city-card .cc{padding:18px 12px}
+  .city-card .cc .nm{font-size:1.5rem}
+  .city-card .cc .sub{font-size:.62rem;letter-spacing:.18em}
+  .city-card .cc .go{font-size:.62rem;letter-spacing:.18em;margin-top:10px}
+  .city-card-more .cc{padding:18px 14px}
+  .city-card-more .txt2{font-size:.86rem}
+  .city-pick{gap:6px 18px}
+  .city-pick button{font-size:.76rem;letter-spacing:.2em}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 17 24 45 6 17Z" fill="none" stroke="#c9a45c" stroke-width="2.4"/><path d="M6 17h36M24 3 15 17l9 28 9-28L24 3" fill="none" stroke="#e6c98a" stroke-width="1.6"/></svg><span style="color:inherit">Agenda <span>Local</span></span></div>
+    <nav aria-label="Navegação">
+      <a href="#cidades">Cidades</a>
+      <a href="#explorar">Explorar</a>
+      <a href="#perto">Perto de mim</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#empresas">Para empresas</a>
+    </nav>
+    <a class="aderir" href="#conta">Aderir</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: fundo da cidade a passar atrás -->
+  <div class="hero" id="inicio">
+    <img class="hero-bg on zoom" id="heroBgA" src="img-01.webp" alt="">
+    <img class="hero-bg" id="heroBgB" src="img-02.webp" alt="">
+    <div class="hero-in">
+      <div class="city-pick" aria-label="Escolher cidade">
+        <span class="lbl">Escolhe a tua cidade</span>
+        <button type="button" data-city="castelo-branco" aria-pressed="true">Castelo Branco</button>
+        <button type="button" data-city="lisboa" aria-pressed="false">Lisboa</button>
+        <button type="button" data-city="fundao" aria-pressed="false">Fundão</button>
+        <button type="button" data-city="porto" aria-pressed="false">Porto</button>
+        <button type="button" data-city="coimbra" aria-pressed="false">Coimbra</button>
+        <button type="button" data-city="braga" aria-pressed="false">Braga</button>
+        <button type="button" data-city="faro" aria-pressed="false">Faro</button>
+        <button type="button" class="gps-mini" id="gpsCityBtn">Usar o meu GPS</button>
+        <div class="city-search">
+          <input id="citySearch" list="todasCidades" placeholder="Procurar entre as 161 cidades e localidades de Portugal…" aria-label="Procurar cidade em Portugal" autocomplete="off">
+          <datalist id="todasCidades"></datalist>
+          <button type="button" id="citySearchBtn">Ver cidade</button>
+        </div>
+      </div>
+      <p class="place" id="cityPlace">Castelo Branco &amp; Arredores</p>
+      <h1>Agenda <em>Local</em></h1>
+      <div class="rule"></div>
+      <p class="lead">Bem-vindo. Sente-te à vontade: restaurantes, bares, discotecas, eventos VIP e as festas da cidade — tudo o que acontece em <span data-city-name>Castelo Branco</span> e arredores, num só lugar, com horários, distância em km e reserva — e, nas empresas VIP pagantes, pratos, produtos e promoções em destaque.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold btn-big" type="button" id="btnAgoraHero"><span class="big-t"><span class="live-dot"></span>Agora</span><small>Tudo aberto agora</small></button>
+        <button class="btn btn-line btn-big" type="button" id="btnPertoHero"><span class="big-t">Perto de Mim</span><small>À volta da tua localização</small></button>
+      </div>
+      <p class="hero-now"><span class="dot"></span>Agora em <span data-city-name>Castelo Branco</span> · <span id="clockHero">--:--</span></p>
+      <p class="hero-now" id="heroResumo" style="text-transform:none;letter-spacing:.06em;font-size:.95rem"></p>
+      <p class="hero-bg-tag" id="heroBgTag"></p>
+    </div>
+    <div class="hero-cats" aria-label="Categorias">
+      <button type="button" data-goto-tab="restaurantes">Restaurantes<small>Onde comer</small></button>
+      <button type="button" data-goto-tab="bares">Bares<small>Um copo</small></button>
+      <button type="button" data-goto-tab="discotecas">Discotecas<small>A noite</small></button>
+      <button type="button" data-goto-tab="vip">VIP · Eventos<small>Especial</small></button>
+      <button type="button" data-goto-tab="festas">Festas<small>Da cidade</small></button>
+      <button type="button" data-goto-tab="abertos">Abertos<small>Neste momento</small></button>
+    </div>
+  </div>
+
+  <!-- CIDADES -->
+  <section id="cidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">A tua zona</p>
+        <h2>Cada cidade, <em>o seu fundo</em></h2>
+        <p>Escolhe qualquer uma das <strong>161 cidades e localidades de Portugal</strong> no seletor — ou liga o GPS e nós detetamos onde estás. O fundo, o nome e a agenda mudam para a tua cidade: Lisboa com Lisboa, Porto com Porto, Fundão com Fundão, e todas as outras também.</p>
+      </div>
+      <div class="city-grid">
+        <button type="button" class="city-card" data-city="castelo-branco" aria-pressed="true">
+          <img src="img-01.webp" alt="Castelo Branco à noite com esplanadas e luzes douradas">
+          <span class="cc"><span class="nm">Castelo Branco</span><span class="sub" style="display:block">Cidade &amp; arredores</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <button type="button" class="city-card" data-city="lisboa" aria-pressed="false">
+          <img src="img-03.webp" alt="Lisboa ao entardecer com elétrico, castelo e rio Tejo">
+          <span class="cc"><span class="nm">Lisboa</span><span class="sub" style="display:block">Capital &amp; arredores</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <button type="button" class="city-card" data-city="fundao" aria-pressed="false">
+          <img src="img-04.webp" alt="Ilustração do Fundão ao entardecer com Serra da Gardunha e cerejeiras em flor">
+          <span class="cc"><span class="nm">Fundão</span><span class="sub" style="display:block">Serra da Gardunha</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <button type="button" class="city-card" data-city="porto" aria-pressed="false">
+          <img src="img-05.webp" alt="Ilustração do Porto ao entardecer: Ribeira, rio Douro, ponte D. Luís I e torre dos Clérigos">
+          <span class="cc"><span class="nm">Porto</span><span class="sub" style="display:block">Ribeira &amp; Douro</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <button type="button" class="city-card" data-city="coimbra" aria-pressed="false">
+          <img src="img-06.webp" alt="Ilustração de Coimbra ao entardecer: torre da Universidade sobre a cidade velha e o rio Mondego">
+          <span class="cc"><span class="nm">Coimbra</span><span class="sub" style="display:block">Cidade &amp; Mondego</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <button type="button" class="city-card" data-city="braga" aria-pressed="false">
+          <img src="img-07.webp" alt="Ilustração de Braga ao entardecer: centro histórico, Sé e escadório do Bom Jesus na colina">
+          <span class="cc"><span class="nm">Braga</span><span class="sub" style="display:block">Centro &amp; Minho</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <button type="button" class="city-card" data-city="faro" aria-pressed="false">
+          <img src="img-08.webp" alt="Ilustração de Faro ao entardecer: cidade velha muralhada, marina e ria Formosa">
+          <span class="cc"><span class="nm">Faro</span><span class="sub" style="display:block">Cidade &amp; Algarve</span><span class="go">Ver esta cidade</span></span>
+        </button>
+        <a class="city-card city-card-more" href="#todas-cidades">
+          <span class="cc"><span class="plus">161</span><span class="nm">Todas as cidades</span><span class="sub" style="display:block">De Portugal inteiro</span><span class="txt2">As sete em destaque são só o começo: no seletor abaixo estão as 161 cidades e localidades do país, do Minho aos Açores e à Madeira.</span><span class="go">Escolher no seletor</span></span>
+        </a>
+      </div>
+      <div class="all-cities" id="todas-cidades">
+        <p class="eyebrow">Seletor completo</p>
+        <h3>Todas as cidades <em>de Portugal</em></h3>
+        <p>Escolhe uma das 161 cidades e localidades: o fundo muda para essa cidade e mostramos logo o que há à volta — restaurantes, cafés, bares e discotecas, abertos ou fechados, com a distância em quilómetros.</p>
+        <div class="row">
+          <select id="allCitiesSelect" aria-label="Todas as cidades de Portugal"></select>
+          <button class="btn btn-gold" type="button" id="allCitiesBtn">Ver esta cidade</button>
+          <button class="btn btn-line" type="button" id="allCitiesGps">Usar o meu GPS</button>
+        </div>
+      </div>
+      <p class="city-note" id="cityNote">Estás a ver <strong>Castelo Branco</strong>. Escolhe outra cidade no seletor ou usa o GPS para mudar.</p>
+    </div>
+  </section>
+
+  <!-- GPS -->
+  <section id="perto" style="padding-top:20px">
+    <div class="wrap">
+      <div class="gps" id="agora">
+        <p class="eyebrow">Localização do telemóvel</p>
+        <h2>Agora &amp; <em>Perto de Mim</em></h2>
+        <p>Carrega num dos botões grandes: <strong>Agora</strong> mostra restaurantes, pastelarias, cafés, bares e discotecas abertos neste momento; <strong>toca numa casa para abrir a página própria dela</strong> — galeria, logótipo, horário, distância, contacto, como chegar e reserva; <strong>Perto de Mim</strong> procura à volta da tua localização, do mais perto para o mais longe. Os resultados aparecem aqui dentro, bonitos e compactos — cada café e restaurante com a sua foto ou logótipo pequeno ao lado, sem ocupar a lista — com estado aberto ou fechado, distância em quilómetros e ligação ao Google Maps. Só dizemos “aberto” quando o horário registado na fonte confirma — sem horário, fica “por confirmar”.</p>
+        <div class="hub-btns">
+          <button class="btn btn-gold btn-big" type="button" id="btnAgora"><span class="big-t"><span class="live-dot"></span>Agora</span><small>Aberto neste momento</small></button>
+          <button class="btn btn-line btn-big" type="button" id="btnPerto"><span class="big-t">Perto de Mim</span><small>Procurar à minha volta</small></button>
+        </div>
+        <div class="filters" aria-label="Filtrar resultados">
+          <div class="f-group" role="group" aria-label="Categoria">
+            <span class="f-lbl">Categoria</span>
+            <div class="f-row f-cats">
+              <button type="button" data-filter="tudo" aria-pressed="true">Tudo</button>
+              <button type="button" data-filter="Restaurantes" aria-pressed="false">Restaurantes</button>
+              <button type="button" data-filter="Cafés" aria-pressed="false">Cafés · Pastelarias</button>
+              <button type="button" data-filter="Bares" aria-pressed="false">Bares</button>
+              <button type="button" data-filter="Discotecas" aria-pressed="false">Discotecas</button>
+            </div>
+          </div>
+          <div class="f-group" role="group" aria-label="Estado agora e raio">
+            <span class="f-lbl">Estado agora</span>
+            <div class="f-row f-estado">
+              <button type="button" data-estado="tudo" aria-pressed="true">Todos</button>
+              <button type="button" data-estado="aberto" aria-pressed="false">Abertos</button>
+              <button type="button" data-estado="fechado" aria-pressed="false">Fechados</button>
+              <button type="button" data-estado="desconhecido" aria-pressed="false">Por confirmar</button>
+              <select id="raioSel" aria-label="Raio de procura">
+                <option value="2">Raio 2 km</option>
+                <option value="5" selected>Raio 5 km</option>
+                <option value="10">Raio 10 km</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="resumo" id="resumoVolta" aria-live="polite"></div>
+        <p class="src-note">Privacidade do GPS: a tua localização é usada só neste aparelho para procurar à tua volta e escolher a cidade/fundo. Não fica guardada na Agenda Local nem é enviada para nós — as coordenadas vão apenas à fonte de locais (OpenStreetMap) para devolver os restaurantes perto de ti. Podes recusar o GPS e escolher a cidade manualmente.</p>
+        <p class="gps-status" id="gpsStatus" role="status"></p>
+        <div class="results" id="nearbyList"></div>
+        <div class="maps-links" id="mapsLinks"></div>
+        <p class="src-note" id="srcNote" hidden>Resultados reais do OpenStreetMap à volta do ponto procurado, ordenados do mais perto para o mais longe. “Aberto agora” só aparece com horário confirmado nessa fonte; sem horário, fica “por confirmar” — confirma no Google Maps antes de ires. A foto/logótipo pequeno de cada casa só aparece quando é a foto real da empresa, com fonte/permissão da própria empresa (página oficial ou foto enviada para agendalocal2027@gmail.com) — nunca copiamos fotos do Google sem direito. Sem foto autorizada, fica o monograma elegante com o nome e o espaço reservado até a empresa enviar a sua.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABAS -->
+  <section id="explorar" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Explorar</p>
+        <h2><span data-city-name>Castelo Branco</span>, <em>por categorias</em></h2>
+        <p>Cada empresa aderente aparece na sua aba na listagem normal: nome, logótipo/fotografia própria enviada pela empresa, hora de abertura e fecho, estado aberto ou fechado à hora atual, distância e reserva. Partilhar pratos, produtos e promoções para vender é só para empresas VIP pagantes, em destaque. Sem foto real enviada, fica um espaço reservado elegante — nunca uma foto inventada como se fosse do local.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Categorias">
+        <button class="tab" role="tab" id="tab-restaurantes" aria-controls="panel-restaurantes" aria-selected="true" data-tab="restaurantes">Restaurantes</button>
+        <button class="tab" role="tab" id="tab-bares" aria-controls="panel-bares" aria-selected="false" data-tab="bares">Bares</button>
+        <button class="tab" role="tab" id="tab-discotecas" aria-controls="panel-discotecas" aria-selected="false" data-tab="discotecas">Discotecas</button>
+        <button class="tab" role="tab" id="tab-vip" aria-controls="panel-vip" aria-selected="false" data-tab="vip">VIP · Eventos</button>
+        <button class="tab" role="tab" id="tab-festas" aria-controls="panel-festas" aria-selected="false" data-tab="festas">Festas da Cidade</button>
+        <button class="tab" role="tab" id="tab-abertos" aria-controls="panel-abertos" aria-selected="false" data-tab="abertos"><span class="dot"></span>Abertos Agora</button>
+      </div>
+
+      <div class="panel active" role="tabpanel" id="panel-restaurantes" aria-labelledby="tab-restaurantes">
+        <div class="cat-hero">
+          <figure><img src="img-09.webp" alt="Ilustração de prato grelhado de restaurante"><figcaption>Ilustração da categoria — não é foto de nenhuma casa</figcaption></figure>
+          <div class="txt">
+            <p class="eyebrow">Onde comer</p>
+            <h3>Restaurantes</h3>
+            <p>Onde comer em <span data-city-name>Castelo Branco</span> e arredores. A listagem normal mostra logótipo/foto da casa, horas, distância e reserva; partilhar pratos, produtos e promoções para vender é só para empresas <strong>VIP pagantes</strong>, em destaque para trazer mais gente.</p>
+            <div class="chips"><span class="chip">Prato em destaque · VIP</span><span class="chip">Menu do dia · VIP</span><span class="chip">Promoções · VIP</span><span class="chip">Abre / fecha</span></div>
+          </div>
+        </div>
+        <div class="slots" data-slots="Restaurantes" data-destaque="Prato em destaque"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-bares" aria-labelledby="tab-bares">
+        <div class="cat-hero">
+          <figure><img src="img-10.webp" alt="Ilustração de bar com cocktails no balcão"><figcaption>Ilustração da categoria — não é foto de nenhuma casa</figcaption></figure>
+          <div class="txt">
+            <p class="eyebrow">Um copo</p>
+            <h3>Bares</h3>
+            <p>Para um copo ao fim do dia ou noite dentro em <span data-city-name>Castelo Branco</span>: listagem normal com foto/logótipo, horas, distância e reserva; bebida em destaque, happy hours e noites temáticas só nas empresas VIP pagantes.</p>
+            <div class="chips"><span class="chip">Cocktail em destaque · VIP</span><span class="chip">Happy hour · VIP</span><span class="chip">Noites temáticas · VIP</span><span class="chip">Abre / fecha</span></div>
+          </div>
+        </div>
+        <div class="slots" data-slots="Bares" data-destaque="Bebida em destaque"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-discotecas" aria-labelledby="tab-discotecas">
+        <div class="cat-hero">
+          <figure><img src="img-11.webp" alt="Ilustração de discoteca com DJ e bola de espelhos"><figcaption>Ilustração da categoria — não é foto de nenhuma casa</figcaption></figure>
+          <div class="txt">
+            <p class="eyebrow">A noite</p>
+            <h3>Discotecas</h3>
+            <p>A noite de <span data-city-name>Castelo Branco</span>: todas as discotecas da cidade e arredores, com foto/logótipo, horas e distância na listagem normal. Festas, DJs convidados e eventos em destaque são divulgados pelas casas VIP pagantes.</p>
+            <div class="chips"><span class="chip">Festa em destaque · VIP</span><span class="chip">DJ convidado · VIP</span><span class="chip">Cartaz da noite · VIP</span><span class="chip">Abre / fecha</span></div>
+          </div>
+        </div>
+        <div class="slots" data-slots="Discotecas" data-destaque="Festa / noite em destaque"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-vip" aria-labelledby="tab-vip">
+        <div class="cat-hero">
+          <figure><img src="img-12.webp" alt="Ilustração de zona VIP dourada e roxa"><figcaption>Ilustração da categoria — não é foto de nenhuma casa</figcaption></figure>
+          <div class="txt">
+            <p class="eyebrow">Especial</p>
+            <h3>VIP <em>· Eventos</em></h3>
+            <p>Eventos especiais e zonas VIP em <span data-city-name>Castelo Branco</span> e arredores: aniversários, festas privadas, mesas VIP e noites de gala. Só entram eventos confirmados pela casa ou pelo organizador.</p>
+            <div class="chips"><span class="chip">Mesa VIP</span><span class="chip">Evento confirmado · VIP</span><span class="chip">Cartaz em destaque · VIP</span></div>
+          </div>
+        </div>
+        <div class="slots" data-slots="VIP/Eventos" data-destaque="Evento em destaque"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-festas" aria-labelledby="tab-festas">
+        <div class="cat-hero">
+          <figure><img src="img-02.webp" alt="Ilustração de festa da cidade à noite com luzes e palco"><figcaption>Ilustração da categoria — não é foto de nenhuma casa</figcaption></figure>
+          <div class="txt">
+            <p class="eyebrow">Da cidade</p>
+            <h3>Festas <em>da Cidade</em></h3>
+            <p>As festas e eventos de <span data-city-name>Castelo Branco</span> e arredores, só com data, local e cartaz confirmados pelo organizador. Sem datas inventadas. És organizador? Publica a tua festa em destaque.</p>
+            <div class="chips"><span class="chip">Data confirmada</span><span class="chip">Local</span><span class="chip">Cartaz em destaque · VIP</span></div>
+            <p style="margin-top:30px"><a class="btn btn-gold" href="#conta" data-preset="Festas da Cidade">Publicar a minha festa</a></p>
+          </div>
+        </div>
+        <div class="slots" data-slots="Festas da Cidade" data-destaque="Cartaz da festa em destaque"></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-abertos" aria-labelledby="tab-abertos">
+        <div class="empty">
+          <p class="eyebrow">Hora atual em Portugal</p>
+          <div class="clock" id="clock">--:--</div>
+          <h3 style="margin-top:22px">Abertos <em>agora</em></h3>
+          <p id="openNowText">Carrega em Agora: procuramos à volta da tua localização e mostramos só os locais com horário confirmado abertos neste momento. Sem horário na fonte, nunca inventamos que está aberto.</p>
+          <div class="nearby" id="openNowList"></div>
+          <button class="btn btn-gold btn-big" type="button" id="gpsBtn2" style="width:min(420px,100%)"><span class="big-t"><span class="live-dot"></span>Agora</span><small>Procurar o que está aberto</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVAS -->
+  <section id="reservas" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Reservas</p>
+        <h2>Pedir <em>reserva</em></h2>
+        <p>Em cada restaurante e bar, carrega em <strong>Reservar</strong> e preenche o pedido. O pedido fica <strong>pendente</strong> até a empresa confirmar diretamente contigo — não há confirmação automática nem mesa garantida antes dessa confirmação.</p>
+      </div>
+      <div class="reserva-box">
+        <p class="eyebrow">Reserva em</p>
+        <p class="reserva-local" id="reservaLocalNome">Escolhe um restaurante ou bar acima</p>
+        <p style="color:var(--muted);margin-top:8px" id="reservaLocalInfo">Usa o botão “Reservar” em cada cartão do “Perto de Mim” ou das categorias — o nome da casa entra aqui automaticamente. Também podes escrever o nome manualmente.</p>
+        <span class="reserva-estado"><i></i>Estado: pendente — aguarda confirmação da empresa</span>
+        <form id="reservaForm" novalidate style="margin-top:34px">
+          <div class="form-grid">
+            <div class="field full"><label for="rLocal">Restaurante / bar *</label><input id="rLocal" required placeholder="Nome da casa onde queres reservar"></div>
+            <div class="field"><label for="rNome">O teu nome *</label><input id="rNome" required placeholder="Nome para a reserva" autocomplete="name"></div>
+            <div class="field"><label for="rTelefone">Telefone *</label><input id="rTelefone" required type="tel" placeholder="Para a empresa confirmar contigo" autocomplete="tel"></div>
+            <div class="field"><label for="rData">Data *</label><input id="rData" required type="date"></div>
+            <div class="field"><label for="rHora">Hora *</label><input id="rHora" required type="time"></div>
+            <div class="field"><label for="rPessoas">N.º de pessoas *</label><input id="rPessoas" required type="number" min="1" max="100" step="1" value="2"></div>
+            <div class="field"><label for="rCidade">Cidade</label><input id="rCidade" placeholder="Cidade da casa"></div>
+            <div class="field full"><label for="rPedido">Pedido especial</label><textarea id="rPedido" placeholder="Ex.: mesa junto à janela, aniversário, cadeira de bebé, alergias…"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">Gerar pedido de reserva</button>
+            <button class="btn btn-line" type="button" id="reservaEmailBtn">Enviar pedido por e-mail</button>
+            <button class="btn btn-line" type="button" id="reservaCopyBtn">Copiar pedido</button>
+            <a class="btn btn-line" id="reservaLigarBtn" href="#" hidden>Ligar à casa</a>
+          </div>
+          <div class="pending-note"><strong>Pendente</strong><span>Enviar o pedido <b>não confirma</b> a reserva. Fica pendente até a empresa te confirmar diretamente (telefone/e-mail). Se não receberes confirmação, liga à casa antes de ires.</span></div>
+          <p class="feedback" id="reservaFeedback" role="status"></p>
+        </form>
+        <div class="msg-out" id="reservaOut" aria-live="polite">O teu pedido de reserva aparece aqui, com estado PENDENTE, depois de preencheres o formulário.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPRESAS / PROPOSTA -->
+  <section id="empresas" class="light">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Para empresas · A proposta</p>
+        <h2>Aparece onde as pessoas <em>procuram</em></h2>
+        <p>Quem procura onde comer, beber ou sair à noite em <span data-city-name>Castelo Branco</span> e arredores encontra a tua casa aqui — listagem normal com nome, logótipo/foto, horas, distância e reserva; como VIP pagante, partilhas pratos, produtos e promoções em destaque para trazeres mais gente. Sente-te à vontade: a proposta está toda aqui dentro do site.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">Um</div><h3>Regista a tua empresa</h3><p>Nome, empresa, cidade, categoria, evento, data, foto, horário e contacto — tudo no formulário aqui do site.</p></div>
+        <div class="step"><div class="n">Dois</div><h3>Confirmamos a tua casa</h3><p>O registo e a listagem normal são gratuitos. Confirmamos os dados contigo e a tua empresa ganha o selo Verificado. Só o VIP (25 €/mês) é pago, por transferência bancária.</p></div>
+        <div class="step"><div class="n">Três</div><h3>Apareces — VIP em destaque</h3><p>A tua casa aparece grátis na aba certa e na página própria, em “Agora” quando estiver aberta e ordenada por distância. Como VIP pagante, os teus pratos, produtos, eventos e promoções aparecem em destaque para trazer mais gente.</p></div>
+      </div>
+
+      <div class="proposal">
+        <div class="ph"><img id="proposalImg" src="img-01.webp" alt="A cidade escolhida ao entardecer, com esplanadas e luzes douradas"></div>
+        <div>
+          <p class="eyebrow">Registo grátis · VIP opcional</p>
+          <h3>Presença em <span data-city-name>Castelo Branco</span>, <em>todos os dias</em></h3>
+          <p>Registo gratuito para a tua empresa estar presente onde as pessoas decidem onde ir — e VIP opcional para vender em destaque:</p>
+          <ul>
+            <li><strong>Listagem normal:</strong> nome, logótipo/foto própria da casa, horas, distância em km e reserva — na categoria, no “Perto de mim” (foto pequena, sem ocupar a lista) e na página própria da casa</li>
+            <li><strong>VIP pagante:</strong> partilhar pratos, produtos, bebidas, menus, eventos e promoções para vender, em destaque para trazer mais gente à tua casa</li>
+            <li>Hora de abertura e fecho, com estado aberto / fechado ao vivo</li>
+            <li>Presença em “Abertos Agora” e no “Perto de mim”, por distância</li>
+            <li>Eventos e promoções em destaque na página da tua casa (VIP)</li>
+            <li>Fundo e agenda da tua cidade: qualquer uma das 161 cidades e localidades e localidades e localidades de Portugal</li>
+          </ul>
+          <div class="price-box">
+            <div class="big">Registo grátis · VIP 25 €/mês</div>
+            <p>Preço claro, sem letras pequenas: <strong>registo e listagem normal gratuitos</strong> (logótipo/foto, horas, distância, reserva e selo Verificado nas empresas confirmadas). Só paga quem quer <strong>VIP: 25 €/mês</strong> para partilhar pratos, produtos, menus, eventos e promoções em destaque e trazer mais gente. Sem fidelização: <strong>cancela o VIP quando quiseres</strong>, sem multas — fica ativo até ao fim do mês já pago. Pagamento VIP por transferência bancária.</p>
+            <div class="pending-note"><strong>Pendente</strong><span>O registo normal é <b>grátis</b> e fica pendente só até confirmarmos os dados da tua empresa. Se escolheres VIP (25 €/mês), os dados bancários são enviados diretamente a ti — não estão públicos no site.</span></div>
+            <a class="btn btn-dark" href="#conta">Quero aderir</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust">
+        <div class="t"><h3>Preço VIP claro</h3><p>Registo e listagem normal grátis. VIP 25 €/mês — é isto, sem taxas escondidas nem surpresas.</p></div>
+        <div class="t"><h3>Cancela quando quiseres</h3><p>Sem fidelização e sem multas. Cancelas por e-mail e a listagem termina no fim do mês já pago.</p></div>
+        <div class="t"><h3>Privacidade do GPS</h3><p>A localização dos visitantes serve só para mostrar o que está perto e a cidade certa. Não fica guardada na Agenda Local.</p></div>
+        <div class="t"><h3>Suporte direto</h3><p>Fala connosco em <a href="mailto:agendalocal2027@gmail.com">agendalocal2027@gmail.com</a> — adesões, fotos, horários, cancelamentos e dúvidas.</p></div>
+      </div>
+
+      <div class="exemplo">
+        <div>
+          <p class="eyebrow">Exemplo de listagem</p>
+          <h3 style="font-size:clamp(2.2rem,5vw,3.4rem);margin:14px 0 16px">É assim que a tua casa <em style="color:#9a7a35">aparece</em></h3>
+          <p style="color:#5c5342">Cartão de exemplo (não é uma empresa real): logótipo/foto própria, selo <strong>Verificado</strong> nas empresas confirmadas, estado aberto/fechado, distância em km e reserva. No VIP, junta-se o menu, os eventos e as promoções em destaque na página da casa.</p>
+        </div>
+        <article class="slot" aria-label="Exemplo de listagem">
+          <div class="slot-photo"><div class="mono"><span class="ini">EX</span><span class="cap">Logótipo / foto da tua empresa</span></div><span class="dist-badge">0,4 km</span></div>
+          <div class="slot-body">
+            <span class="tag">Restaurantes · Exemplo</span>
+            <h4>O Nome da Tua Casa <span class="verificado"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 2.1 3.1-.5 1 3 3 1-.5 3.1L23 13l-2 2.3.5 3.1-3 1-1 3-3.1-.5L12 24l-2.4-2.1-3.1.5-1-3-3-1 .5-3.1L1 13l2-2.3L2.5 7.6l3-1 1-3 3.1.5Z" fill="#7fb069" transform="scale(.92)"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#0a0908" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Verificado</span></h4>
+            <p><span class="vip-badge">VIP</span> <strong>Prato em destaque:</strong> o teu prato aqui, para trazer mais gente.</p>
+            <div class="meta">
+              <span>Abre às <strong>12:00</strong> · fecha às <strong>23:00</strong></span>
+              <span class="pill open"><i></i>Aberto agora · fecha às 23:00</span>
+              <span>Distância: <strong>0,4 km</strong> de ti</span>
+            </div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap">
+              <span style="color:var(--gold2);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase">Página da casa</span>
+              <span style="color:var(--gold2);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase">Reservar</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTA / ADERIR -->
+  <section id="conta">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Conta da empresa</p>
+        <h2>Pedir <em>adesão</em></h2>
+        <p>Regista a tua empresa e o teu evento em <span data-city-name>Castelo Branco</span>. O registo e a listagem normal são gratuitos. Geramos a mensagem pronta a enviar e confirmamos os dados contigo; ficas pendente até essa confirmação. O VIP (25 €/mês, para pratos/produtos/promoções em destaque) é opcional e pago por transferência.</p>
+      </div>
+      <div class="form-wrap">
+        <form id="joinForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="fResponsavel">O teu nome *</label><input id="fResponsavel" required placeholder="Nome do responsável" autocomplete="name"></div>
+            <div class="field"><label for="fNome">Nome da empresa *</label><input id="fNome" required placeholder="Ex.: Restaurante …" autocomplete="organization"></div>
+            <div class="field"><label for="fCategoria">Categoria *</label>
+              <select id="fCategoria">
+                <option>Restaurantes</option><option>Bares</option><option>Discotecas</option>
+                <option>VIP/Eventos</option><option>Festas da Cidade</option>
+              </select></div>
+            <div class="field"><label for="fCidade">Cidade *</label>
+              <select id="fCidade"></select></div>
+            <div class="field"><label for="fEvento">Evento a divulgar</label><input id="fEvento" placeholder="Ex.: Noite de fado, festa de aniversário…"></div>
+            <div class="field"><label for="fData">Data do evento</label><input id="fData" type="date"></div>
+            <div class="field"><label for="fLocal">Localidade / morada</label><input id="fLocal" placeholder="Ex.: zona, rua…"></div>
+            <div class="field"><label for="fContacto">O teu contacto *</label><input id="fContacto" required placeholder="Telemóvel ou e-mail"></div>
+            <div class="field"><label for="fDestaque">O que queres destacar?</label><input id="fDestaque" placeholder="Prato, produto, bebida, festa…"></div>
+            <div class="field full"><label for="fFoto">Foto da empresa / do evento</label>
+              <input id="fFoto" type="file" accept="image/*">
+              <span class="hint">Envia a foto/logótipo oficial da tua empresa (com a tua permissão de uso) — é essa que aparece no teu cartão — grande na tua categoria e pequeno e bonito no “Perto de mim”. Escolhe a foto aqui para a veres; ao enviares o e-mail para agendalocal2027@gmail.com, junta esta mesma foto em anexo. Sem foto enviada, o teu cartão fica com um espaço reservado elegante, sem foto inventada.</span>
+              <img class="foto-prev" id="fotoPrev" alt="Pré-visualização da foto escolhida">
+            </div>
+            <div class="field full">
+              <label>Horário da casa</label>
+              <div class="hours">
+                <div class="field"><label for="fAbre">Abre às</label><input id="fAbre" type="time"></div>
+                <div class="field"><label for="fFecha">Fecha às</label><input id="fFecha" type="time"></div>
+              </div>
+            </div>
+            <div class="field full"><label for="fNotas">Notas</label><textarea id="fNotas" placeholder="Eventos, promoções ou outra informação que queiras divulgar…"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">Gerar mensagem</button>
+            <button class="btn btn-line" type="button" id="emailBtn">Enviar por e-mail</button>
+            <button class="btn btn-line" type="button" id="copyBtn">Copiar mensagem</button>
+          </div>
+          <div class="pending-note"><strong>Pendente</strong><span>O registo normal é grátis e só é publicado depois de confirmarmos os dados da empresa. O VIP (25 €/mês) é opcional; os dados da conta são enviados diretamente a ti — não aparecem neste site.</span></div>
+          <p class="feedback" id="formFeedback" role="status"></p>
+        </form>
+        <div class="msg-out" id="msgOut" aria-live="polite">A tua mensagem aparece aqui depois de preencheres o formulário.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITE + APP -->
+  <section id="site-app" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Site · Aplicação</p>
+        <h2>Uma estrutura, <em>qualquer cidade</em></h2>
+        <p>A mesma Agenda Local serve para as 161 cidades e localidades de Portugal — Lisboa, Porto, Castelo Branco, Fundão e todas as outras: mudam o fundo, as empresas, os horários e as coordenadas — as abas, o GPS e o “Abertos Agora” ficam iguais.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card"><div class="n">Site</div><h3>Pronto a partilhar</h3><p>Esta página, com o link para pôr no TikTok e nas redes: restaurantes, bares, discotecas, VIP/Eventos, Festas da Cidade e Abertos Agora.</p></div>
+        <div class="info-card"><div class="n">App</div><h3>No telemóvel</h3><p>Abre a Agenda Local no telemóvel e usa “Adicionar ao ecrã principal” no menu do navegador. Fica como uma aplicação, com ícone próprio.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="justify-content:center"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 17 24 45 6 17Z" fill="none" stroke="#c9a45c" stroke-width="2.4"/><path d="M6 17h36M24 3 15 17l9 28 9-28L24 3" fill="none" stroke="#e6c98a" stroke-width="1.6"/></svg><span style="color:inherit">Agenda <span>Local</span></span></div>
+    <p>Restaurantes, bares, discotecas, VIP e festas da cidade — nas 161 cidades e localidades de Portugal, onde quer que haja vida. Bem-vindo, sente-te em casa.</p>
+    <a href="mailto:agendalocal2027@gmail.com" style="text-transform:none;letter-spacing:.06em;font-size:.95rem">agendalocal2027@gmail.com</a>
+  </div>
+</footer>
+
+<div class="detalhe" id="detalhe" role="dialog" aria-modal="true" aria-labelledby="detalheNome" hidden>
+  <div class="detalhe-in">
+    <div class="detalhe-top">
+      <button type="button" class="voltar" id="detalheVoltar">← Voltar à lista</button>
+      <span class="eyebrow" id="detalheCat">Casa</span>
+    </div>
+    <div class="detalhe-head">
+      <div class="detalhe-logo" id="detalheLogo"></div>
+      <div>
+        <h2 id="detalheNome">—</h2>
+        <p id="detalheMeta" style="color:var(--muted);margin-top:8px"></p>
+        <p id="detalheEstado" style="margin-top:12px"></p>
+      </div>
+    </div>
+    <div class="detalhe-acoes" id="detalheAcoes"></div>
+    <div class="detalhe-grid">
+      <div class="detalhe-card" style="grid-column:1/-1">
+        <h3>Galeria <em>da casa</em></h3>
+        <div class="galeria" id="detalheGaleria"></div>
+        <p style="margin-top:14px;font-size:.9rem">Só fotografias reais com fonte/permissão da empresa: página oficial da casa ou foto/logótipo enviado para agendalocal2027@gmail.com. Não copiamos fotos do Google sem direito. Sem foto autorizada, fica o espaço reservado elegante — nunca uma foto inventada como se fosse do local.</p>
+      </div>
+      <div class="detalhe-card">
+        <h3>Horário &amp; <em>distância</em></h3>
+        <div id="detalheHorario"></div>
+      </div>
+      <div class="detalhe-card">
+        <h3>Contacto &amp; <em>como chegar</em></h3>
+        <div id="detalheContacto"></div>
+      </div>
+      <div class="detalhe-card vip-lock" style="grid-column:1/-1" id="detalheVip"></div>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom-nav" aria-label="Navegação rápida">
+  <a href="#cidades"><span class="ic">Cidade</span>Escolher</a>
+  <a href="#explorar"><span class="ic">Explorar</span>Categorias</a>
+  <button type="button" id="bottomAgora"><span class="ic">Agora</span>Abertos</button>
+  <a href="#conta"><span class="ic">Aderir</span>Empresa</a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  /* Empresas aderentes reais: {nome, categoria, cidade, local, abre:"HH:MM", fecha:"HH:MM", lat, lon, foto, telefone, site,
+     vip:true/false, verificada:true/false (selo Verificado nas empresas confirmadas), destaque, menu:[], eventos:[], promocoes:[], galeria:[]}
+     Regra comercial: listagem normal = logótipo/foto da casa, horas, distância, reserva.
+     Pratos/produtos/promoções/eventos para vender = só empresas VIP pagantes, em destaque.
+     foto = foto/logótipo próprio enviado pela empresa. Sem foto real, espaço reservado elegante.
+     Sem coordenadas/horários registados, nada é inventado nem mostrado como aberto/perto. */
+  var EMPRESAS = [];
+
+  /* ---------- Cidades: fundo a passar + geolocalização ---------- */
+  var CIDADES = {
+    "castelo-branco": { nome:"Castelo Branco", lugar:"Castelo Branco & Arredores", lat:39.8222, lon:-7.4919,
+      frames:[{src:"img-01.webp",pos:"center 62%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-01.webp",pos:"78% 60%"},{src:"img-10.webp",pos:"center 50%"}] },
+    "lisboa": { nome:"Lisboa", lugar:"Lisboa & Arredores", lat:38.7223, lon:-9.1393,
+      frames:[{src:"img-03.webp",pos:"center 58%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-03.webp",pos:"22% 62%"},{src:"img-11.webp",pos:"center 50%"}] },
+    "fundao": { nome:"Fundão", lugar:"Fundão & Serra da Gardunha", lat:40.1386, lon:-7.5017,
+      frames:[{src:"img-04.webp",pos:"center 58%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-04.webp",pos:"80% 58%"},{src:"img-12.webp",pos:"center 50%"}] },
+    "porto": { nome:"Porto", lugar:"Porto & Arredores", lat:41.1579, lon:-8.6291,
+      frames:[{src:"img-05.webp",pos:"center 58%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-05.webp",pos:"24% 60%"},{src:"img-10.webp",pos:"center 50%"}] },
+    "coimbra": { nome:"Coimbra", lugar:"Coimbra & Mondego", lat:40.2033, lon:-8.4103,
+      frames:[{src:"img-06.webp",pos:"center 56%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-06.webp",pos:"76% 56%"},{src:"img-11.webp",pos:"center 50%"}] },
+    "braga": { nome:"Braga", lugar:"Braga & Minho", lat:41.5454, lon:-8.4265,
+      frames:[{src:"img-07.webp",pos:"center 58%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-07.webp",pos:"78% 56%"},{src:"img-09.webp",pos:"center 50%"}] },
+    "faro": { nome:"Faro", lugar:"Faro & Algarve", lat:37.0194, lon:-7.9322,
+      frames:[{src:"img-08.webp",pos:"center 56%"},{src:"img-02.webp",pos:"center 55%"},{src:"img-08.webp",pos:"80% 58%"},{src:"img-12.webp",pos:"center 50%"}] }
+  };
+  /* As 161 cidades e localidades de Portugal [nome, lat, lon] — seletor completo + GPS */
+  var TODAS_CIDADES = [
+    ["Abrantes",39.4614,-8.1989],
+    ["Agualva-Cacém",38.7665,-9.2984],
+    ["Águeda",40.5670,-8.4500],
+    ["Albergaria-a-Velha",40.7000,-8.4833],
+    ["Albufeira",37.0830,-8.2500],
+    ["Alcácer do Sal",38.3667,-8.5000],
+    ["Alcobaça",39.5483,-8.9789],
+    ["Alfena",41.2381,-8.5253],
+    ["Almada",38.6803,-9.1583],
+    ["Almancil",37.0833,-8.0333],
+    ["Almeirim",39.2092,-8.6286],
+    ["Alverca do Ribatejo",38.8900,-9.0400],
+    ["Amadora",38.7500,-9.2330],
+    ["Amarante",41.2694,-8.0783],
+    ["Amora",38.6167,-9.1167],
+    ["Anadia",40.4422,-8.4361],
+    ["Angra do Heroísmo",38.6558,-27.2186],
+    ["Aveiro",40.6330,-8.6500],
+    ["Barcelos",41.5333,-8.6167],
+    ["Barreiro",38.6700,-9.0670],
+    ["Beja",38.0330,-7.8830],
+    ["Borba",38.8000,-7.4500],
+    ["Braga",41.5511,-8.4283],
+    ["Bragança",41.8067,-6.7589],
+    ["Caldas da Rainha",39.4061,-9.1397],
+    ["Câmara de Lobos",32.6500,-16.9667],
+    ["Caniço",32.6333,-16.8500],
+    ["Cantanhede",40.3500,-8.5917],
+    ["Cartaxo",39.1500,-8.7833],
+    ["Castelo Branco",39.8170,-7.5000],
+    ["Chaves",41.7500,-7.5333],
+    ["Coimbra",40.2111,-8.4292],
+    ["Costa da Caparica",38.6333,-9.2250],
+    ["Covilhã",40.2830,-7.5000],
+    ["Elvas",38.8670,-7.1700],
+    ["Entroncamento",39.4606,-8.4731],
+    ["Ermesinde",41.2167,-8.5417],
+    ["Esmoriz",40.9500,-8.6167],
+    ["Espinho",41.0083,-8.6417],
+    ["Esposende",41.5333,-8.7833],
+    ["Estarreja",40.7500,-8.5667],
+    ["Estremoz",38.8500,-7.6500],
+    ["Évora",38.5708,-7.9094],
+    ["Fafe",41.4500,-8.1750],
+    ["Faro",37.0163,-7.9352],
+    ["Fátima",39.6255,-8.6659],
+    ["Felgueiras",41.3667,-8.1833],
+    ["Fiães",40.9917,-8.5325],
+    ["Figueira da Foz",40.1500,-8.8500],
+    ["Freamunde",41.2886,-8.3402],
+    ["Funchal",32.6500,-16.9170],
+    ["Fundão",40.1333,-7.5000],
+    ["Gafanha da Nazaré",40.7472,-8.7098],
+    ["Gandra",41.2000,-8.4333],
+    ["Gondomar",41.1500,-8.5330],
+    ["Gouveia",40.5000,-7.6000],
+    ["Guarda",40.5330,-7.3300],
+    ["Guimarães",41.4414,-8.2953],
+    ["Horta",38.5333,-28.6333],
+    ["Ílhavo",40.6000,-8.6667],
+    ["Lagoa (Açores)",37.7500,-25.5833],
+    ["Lagoa (Algarve)",37.1333,-8.4500],
+    ["Lagos",37.1000,-8.6667],
+    ["Lamego",41.0983,-7.8100],
+    ["Leiria",39.7431,-8.8069],
+    ["Lisboa",38.7253,-9.1500],
+    ["Lixa",41.3167,-8.1667],
+    ["Lordelo",41.3725,-8.3787],
+    ["Loulé",37.1500,-8.0000],
+    ["Loures",38.8300,-9.1700],
+    ["Lourosa",40.9833,-8.5500],
+    ["Macedo de Cavaleiros",41.5333,-6.9500],
+    ["Machico",32.7167,-16.7667],
+    ["Maia",41.2330,-8.6170],
+    ["Mangualde",40.6000,-7.7667],
+    ["Marco de Canaveses",41.1833,-8.1500],
+    ["Marinha Grande",39.7492,-8.9331],
+    ["Matosinhos",41.1830,-8.7000],
+    ["Mealhada",40.3833,-8.4500],
+    ["Mêda",40.9667,-7.2667],
+    ["Miranda do Douro",41.4974,-6.2738],
+    ["Mirandela",41.4833,-7.1833],
+    ["Mogadouro",41.3333,-6.7167],
+    ["Montemor-o-Novo",38.6500,-8.2167],
+    ["Montijo",38.7058,-8.9747],
+    ["Moura",38.1167,-7.5000],
+    ["Odivelas",38.8000,-9.1830],
+    ["Olhão",37.0270,-7.8411],
+    ["Oliveira de Azeméis",40.8333,-8.4833],
+    ["Oliveira do Bairro",40.5167,-8.5000],
+    ["Oliveira do Hospital",40.3603,-7.8617],
+    ["Ourém",39.6500,-8.5833],
+    ["Ovar",40.8592,-8.6250],
+    ["Paços de Ferreira",41.2833,-8.3833],
+    ["Paredes",41.2000,-8.3333],
+    ["Penafiel",41.2062,-8.2856],
+    ["Peniche",39.3600,-9.3883],
+    ["Peso da Régua",41.1637,-7.7876],
+    ["Pinhel",40.7833,-7.0667],
+    ["Pombal",39.9153,-8.6322],
+    ["Ponta Delgada",37.7411,-25.6778],
+    ["Ponte de Sor",39.2519,-8.0090],
+    ["Portalegre",39.2830,-7.4330],
+    ["Portimão",37.1369,-8.5383],
+    ["Porto",41.1494,-8.6108],
+    ["Póvoa de Santa Iria",38.8621,-9.0710],
+    ["Póvoa de Varzim",41.3800,-8.7608],
+    ["Praia da Vitória",38.7333,-27.0667],
+    ["Quarteira",37.0667,-8.1000],
+    ["Queluz",38.7566,-9.2545],
+    ["Rebordosa",41.2167,-8.4167],
+    ["Reguengos de Monsaraz",38.4256,-7.5386],
+    ["Ribeira Grande",37.8225,-25.5195],
+    ["Rio Maior",39.3333,-8.9333],
+    ["Rio Tinto",41.1842,-8.5667],
+    ["Sabugal",40.3500,-7.0833],
+    ["Sacavém",38.7928,-9.1039],
+    ["Samora Correia",38.9261,-8.8708],
+    ["Santa Comba Dão",40.4000,-8.1333],
+    ["Santa Cruz",32.6887,-16.7906],
+    ["Santa Maria da Feira",40.9333,-8.5333],
+    ["Santana",32.8333,-16.8500],
+    ["Santarém",39.2339,-8.6861],
+    ["Santiago do Cacém",38.0167,-8.7000],
+    ["Santo Tirso",41.3500,-8.4833],
+    ["São João da Madeira",40.9000,-8.5000],
+    ["São Mamede de Infesta",41.1912,-8.6106],
+    ["São Pedro do Sul",40.7608,-8.0656],
+    ["Seia",40.4167,-7.7000],
+    ["Seixal",38.6500,-9.1000],
+    ["Senhora da Hora",41.1853,-8.6514],
+    ["Serpa",37.9447,-7.5989],
+    ["Setúbal",38.5243,-8.8925],
+    ["Silves",37.1833,-8.4333],
+    ["Sines",37.9569,-8.8697],
+    ["Tarouca",41.0167,-7.7833],
+    ["Tavira",37.1167,-7.6500],
+    ["Tomar",39.6000,-8.4170],
+    ["Tondela",40.5167,-8.0833],
+    ["Torres Novas",39.4775,-8.5408],
+    ["Torres Vedras",39.0906,-9.2592],
+    ["Trancoso",40.7833,-7.3500],
+    ["Trofa",41.3500,-8.5500],
+    ["Valbom",41.7150,-8.3429],
+    ["Vale de Cambra",40.8500,-8.4000],
+    ["Valença",42.0258,-8.6328],
+    ["Valongo",41.1833,-8.5000],
+    ["Valpaços",41.6000,-7.3170],
+    ["Vendas Novas",38.6833,-8.4500],
+    ["Viana do Castelo",41.7000,-8.8300],
+    ["Vila Baleira",33.0593,-16.3337],
+    ["Vila do Conde",41.3500,-8.7500],
+    ["Vila Franca de Xira",38.9500,-8.9833],
+    ["Vila Nova de Famalicão",41.4170,-8.5170],
+    ["Vila Nova de Foz Côa",41.0833,-7.1333],
+    ["Vila Nova de Gaia",41.1330,-8.6170],
+    ["Vila Nova de Santo André",38.0667,-8.7833],
+    ["Vila Real",41.2958,-7.7461],
+    ["Vila Real de Santo António",37.2000,-7.4167],
+    ["Viseu",40.6575,-7.9139],
+    ["Vizela",41.3833,-8.3000]
+  ];
+  var cidadeAtual = "castelo-branco";
+  function slugify(t){ return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+  function hashTxt(t){ var h=0; for(var i=0;i<t.length;i++){ h=(h*31+t.charCodeAt(i))>>>0; } return h; }
+  function registarCidade(nome, lat, lon){
+    var key = slugify(nome);
+    if(CIDADES[key]) return key;
+    var h = hashTxt(nome);
+    var hue = (h % 70) - 35;
+    var destaques = ["castelo-branco","lisboa","fundao","porto","coimbra","braga","faro"];
+    var perto = null, pertoKm = Infinity;
+    destaques.forEach(function(k){
+      var c = CIDADES[k], rad = Math.PI/180;
+      var dLat=(lat-c.lat)*rad, dLon=(lon-c.lon)*rad;
+      var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat*rad)*Math.cos(c.lat*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+      var km = 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+      if(km < pertoKm){ pertoKm = km; perto = k; }
+    });
+    var base = CIDADES[perto].frames[0].src;
+    var pos = ["center 55%","24% 58%","76% 58%","center 42%","40% 62%"][h % 5];
+    var extra = ["img-02.webp","img-10.webp","img-11.webp","img-12.webp","img-09.webp"][h % 5];
+    CIDADES[key] = { nome:nome, lugar:nome+" & Arredores", lat:lat, lon:lon, generica:true, regiao:CIDADES[perto].nome,
+      frames:[{src:base,pos:pos,hue:hue},{src:extra,pos:"center 52%",hue:hue},{src:base,pos:"72% 50%",hue:hue}] };
+    return key;
+  }
+  function chaveCidade(nome){
+    var alvo = slugify(String(nome||"").trim());
+    for(var i=0;i<TODAS_CIDADES.length;i++){
+      if(slugify(TODAS_CIDADES[i][0]) === alvo) return registarCidade(TODAS_CIDADES[i][0], TODAS_CIDADES[i][1], TODAS_CIDADES[i][2]);
+    }
+    return null;
+  }
+  var bgA = document.getElementById("heroBgA"), bgB = document.getElementById("heroBgB");
+  var bgFront = bgA, bgBack = bgB, frameIdx = 0, slideTimer = null;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  ["img-01.webp","img-03.webp","img-04.webp","img-05.webp","img-06.webp","img-07.webp","img-08.webp","img-02.webp"].forEach(function(src){
+    var im = new Image(); im.src = src;
+  });
+
+  function mostrarFrame(frame){
+    bgBack.src = frame.src;
+    bgBack.style.objectPosition = frame.pos;
+    bgBack.style.filter = frame.hue ? "hue-rotate("+frame.hue+"deg) saturate(1.12)" : "";
+    bgBack.classList.remove("zoom"); void bgBack.offsetWidth;
+    if(!reduced) bgBack.classList.add("zoom");
+    bgBack.classList.add("on");
+    bgFront.classList.remove("on");
+    var tmp = bgFront; bgFront = bgBack; bgBack = tmp;
+  }
+  function arrancarSlideshow(){
+    if(slideTimer) clearInterval(slideTimer);
+    if(reduced) return;
+    slideTimer = setInterval(function(){
+      var frames = CIDADES[cidadeAtual].frames;
+      frameIdx = (frameIdx + 1) % frames.length;
+      mostrarFrame(frames[frameIdx]);
+    }, 6500);
+  }
+  function setCity(key, origem){
+    if(!CIDADES[key]) return;
+    cidadeAtual = key; frameIdx = 0;
+    var c = CIDADES[key];
+    mostrarFrame(c.frames[0]);
+    arrancarSlideshow();
+    document.getElementById("cityPlace").textContent = c.lugar;
+    document.querySelectorAll("[data-city-name]").forEach(function(el){ el.textContent = c.nome; });
+    document.querySelectorAll("[data-city]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-city") === key ? "true" : "false");
+    });
+    document.getElementById("proposalImg").src = c.frames[0].src;
+    var sel = document.getElementById("fCidade");
+    if(sel) sel.value = c.nome;
+    document.title = "Agenda Local — " + c.nome + " · Restaurantes, Bares, Discotecas e Eventos";
+    var tag = document.getElementById("heroBgTag");
+    if(tag) tag.textContent = c.generica
+      ? "Fundo ilustrativo da zona de " + c.regiao + " · " + c.nome
+      : "Ilustração de " + c.nome;
+    var selTodas = document.getElementById("allCitiesSelect");
+    if(selTodas) selTodas.value = c.nome;
+    var busca = document.getElementById("citySearch");
+    if(busca && document.activeElement !== busca) busca.value = c.nome;
+    if(typeof renderSlots === "function") renderSlots();
+    var rCid = document.getElementById("rCidade"); if(rCid) rCid.value = c.nome;
+    var note = document.getElementById("cityNote");
+    if(note) note.innerHTML = (origem === "gps"
+      ? "GPS detetou a tua zona: estás a ver <strong>" + c.nome + "</strong>, com o fundo e a agenda da tua cidade."
+      : "Estás a ver <strong>" + c.nome + "</strong> — uma das 161 cidades e localidades e localidades de Portugal. Escolhe outra no seletor ou usa o GPS.");
+  }
+  document.querySelectorAll("[data-city]").forEach(function(b){
+    b.addEventListener("click", function(){
+      setCity(b.getAttribute("data-city"), "manual");
+      procurarCidadeAtual("perto");
+      if(b.classList.contains("city-card")){
+        document.getElementById("inicio").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+      }
+    });
+  });
+  arrancarSlideshow();
+  (function popularSeletores(){
+    var dl = document.getElementById("todasCidades");
+    var selTodas = document.getElementById("allCitiesSelect");
+    var selForm = document.getElementById("fCidade");
+    TODAS_CIDADES.forEach(function(c){
+      var o1 = document.createElement("option"); o1.value = c[0]; dl.appendChild(o1);
+      var o2 = document.createElement("option"); o2.value = c[0]; o2.textContent = c[0]; selTodas.appendChild(o2);
+      var o3 = document.createElement("option"); o3.value = c[0]; o3.textContent = c[0]; selForm.appendChild(o3);
+    });
+    var outra = document.createElement("option"); outra.value = "Outra localidade"; outra.textContent = "Outra localidade"; selForm.appendChild(outra);
+    selTodas.value = "Castelo Branco"; selForm.value = "Castelo Branco";
+    function irParaCidade(nome, scrollTopo){
+      var key = chaveCidade(nome);
+      if(!key){
+        document.getElementById("cityNote").innerHTML = "Não encontrámos <strong>" + nome + "</strong> entre as 161 cidades — confirma a escrita ou usa o GPS.";
+        return;
+      }
+      setCity(key, "manual");
+      if(scrollTopo) document.getElementById("inicio").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+      procurarCidadeAtual("perto");
+    }
+    document.getElementById("citySearchBtn").addEventListener("click", function(){
+      irParaCidade(document.getElementById("citySearch").value, false);
+    });
+    document.getElementById("citySearch").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); irParaCidade(e.target.value, false); }
+    });
+    document.getElementById("citySearch").addEventListener("change", function(e){ irParaCidade(e.target.value, false); });
+    document.getElementById("allCitiesBtn").addEventListener("click", function(){ irParaCidade(selTodas.value, true); });
+    selTodas.addEventListener("change", function(){ irParaCidade(selTodas.value, false); });
+  })();
+
+  /* ---------- Empresas aderentes + espaços disponíveis ----------
+     Cada restaurante/bar/discoteca/evento com foto própria enviada pela empresa;
+     sem foto real, espaço reservado elegante — nunca foto inventada do local. */
+  function iniciais(nome){
+    var partes = String(nome||"?").trim().split(/\s+/).filter(function(w){ return w.length>2; });
+    if(!partes.length) partes = String(nome||"?").trim().split(/\s+/);
+    return (partes[0][0] + (partes[1] ? partes[1][0] : "")).toUpperCase();
+  }
+  function fotoSlotHTML(nome, foto, kmTxt){
+    var badge = kmTxt ? '<span class="dist-badge">'+esc(kmTxt)+'</span>' : '';
+    if(foto) return '<div class="slot-photo"><img src="'+esc(foto)+'" alt="Fotografia de '+esc(nome)+' enviada pela empresa" loading="lazy">'+badge+'</div>';
+    return '<div class="slot-photo"><div class="mono"><span class="ini">'+esc(iniciais(nome))+'</span>'
+      + '<span class="cap">Foto da empresa · espaço reservado</span></div>'+badge+'</div>';
+  }
+  var SELO_VERIFICADO = '<span class="verificado"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7fb069"/><path d="m8 12.5 2.6 2.6L16.5 9" stroke="#0a0908" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Verificado</span>';
+  function renderSlots(){
+    var cidadeNome = CIDADES[cidadeAtual].nome;
+    var d = nowLisbon();
+    document.querySelectorAll("[data-slots]").forEach(function(box){
+      var cat = box.getAttribute("data-slots");
+      var dest = box.getAttribute("data-destaque");
+      var daCidade = EMPRESAS.filter(function(e){ return e.categoria===cat && e.cidade===cidadeNome; });
+      var html = daCidade.map(function(e){
+        var aberto = isOpen(e,d);
+        var pill = aberto===true ? '<span class="pill open"><i></i>Aberto agora · fecha às '+esc(e.fecha)+'</span>'
+          : aberto===false ? '<span class="pill closed"><i></i>Fechado · abre às '+esc(e.abre)+'</span>'
+          : '<span class="pill"><i></i>Horário por confirmar</span>';
+        var kmTxt = "";
+        if(typeof ultimoPonto!=="undefined" && ultimoPonto && e.lat!=null && e.lon!=null){
+          kmTxt = distTxt(haversineKm(ultimoPonto.lat, ultimoPonto.lon, e.lat, e.lon));
+        }
+        return '<article class="slot">' + fotoSlotHTML(e.nome, e.foto, kmTxt)
+          + '<div class="slot-body"><span class="tag">'+esc(cat)+' · '+esc(cidadeNome)+'</span>'
+          + '<h4>'+esc(e.nome)+(e.verificada ? ' '+SELO_VERIFICADO : '')+'</h4>'
+          + (e.vip && e.destaque ? '<p><span class="vip-badge">VIP</span> <strong>'+esc(dest)+':</strong> '+esc(e.destaque)+'</p>'
+             : '<p>Pratos, produtos e promoções em destaque: só empresas VIP pagantes.</p>')
+          + '<div class="meta">'
+          + (e.local ? '<span>'+esc(e.local)+'</span>' : '')
+          + (e.abre && e.fecha ? '<span>Abre às <strong>'+esc(e.abre)+'</strong> · fecha às <strong>'+esc(e.fecha)+'</strong></span>' : '')
+          + pill
+          + '<span>'+(kmTxt ? 'Distância: <strong>'+esc(kmTxt)+'</strong>' : 'Distância: aparece com o GPS ativo')+'</span>'
+          + '</div>'
+          + '<div class="links" style="display:flex;gap:18px;flex-wrap:wrap">'
+          + '<a href="#" data-detalhe-empresa="'+esc(e.nome)+'" style="color:var(--gold2);text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase">Página da casa</a>'
+          + '<a href="#reservas" data-reservar="'+esc(e.nome)+'" data-reservar-cat="'+esc(cat)+'" data-reservar-tel="'+esc(e.telefone||"")+'" style="color:var(--gold2);text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase">Reservar</a>'
+          + '</div></div></article>';
+      }).join("");
+      if(!daCidade.length){
+        html = '<div class="slots-empty">'
+          + '<p>Ainda sem empresas registadas em <strong>'+esc(cat)+' · '+esc(cidadeNome)+'</strong>. A primeira pode ser a tua — registo e listagem grátis.</p>'
+          + '<a class="btn btn-gold" href="#conta" data-preset="'+esc(cat)+'">Aderir grátis</a>'
+          + '</div>';
+      }
+      box.innerHTML = html;
+    });
+  }
+  renderSlots();
+
+  /* ---------- Abas ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function showTab(name){
+    tabs.forEach(function(t){
+      var on = t.getAttribute("data-tab") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById("panel-"+t.getAttribute("data-tab")).classList.toggle("active", on);
+    });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); }); });
+  document.querySelectorAll("[data-goto-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      showTab(b.getAttribute("data-goto-tab"));
+      document.getElementById("explorar").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    });
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("[data-preset]");
+    if(a){ document.getElementById("fCategoria").value = a.getAttribute("data-preset"); }
+  });
+
+  /* ---------- Relógio + aberto/fechado ---------- */
+  function nowLisbon(){ return new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Lisbon"})); }
+  function mins(hhmm){ var p=hhmm.split(":"); return (+p[0])*60 + (+p[1]); }
+  function isOpen(e, d){
+    if(!e.abre || !e.fecha) return null;
+    var cur = d.getHours()*60 + d.getMinutes(), a = mins(e.abre), f = mins(e.fecha);
+    return f > a ? (cur >= a && cur < f) : (cur >= a || cur < f);
+  }
+  function tick(){
+    var d = nowLisbon();
+    var hh = String(d.getHours()).padStart(2,"0"), mm = String(d.getMinutes()).padStart(2,"0");
+    document.getElementById("clock").textContent = hh + ":" + mm;
+    var hero = document.getElementById("clockHero");
+    if(hero) hero.textContent = hh + ":" + mm;
+    var abertas = EMPRESAS.filter(function(e){ return isOpen(e,d) === true; });
+    if(abertas.length){
+      document.getElementById("openNowText").textContent = abertas.length + " casa(s) aberta(s) agora:";
+      document.getElementById("openNowList").innerHTML = abertas.map(function(e){
+        return '<div class="slot"><div class="slot-body"><h4>'+esc(e.nome)+'</h4>'
+          + '<span class="pill open"><i></i>Aberto agora · fecha às '+esc(e.fecha)+'</span></div></div>';
+      }).join("");
+    }
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* ---------- Agora / Perto de Mim: procura real à volta da localização ----------
+     Fonte: OpenStreetMap (Nominatim). "Aberto" só com opening_hours confirmado
+     na fonte; sem horário registado fica "por confirmar" — nunca inventado. */
+  function haversineKm(lat1,lon1,lat2,lon2){
+    var R=6371, rad=Math.PI/180;
+    var dLat=(lat2-lat1)*rad, dLon=(lon2-lon1)*rad;
+    var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  }
+  function esc(t){ return String(t==null?"":t).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function fmtMin(min){ return String(Math.floor(min/60)%24).padStart(2,"0")+":"+String(min%60).padStart(2,"0"); }
+  function estadoHorario(oh, d){
+    if(!oh) return {estado:"desconhecido"};
+    oh = String(oh).trim();
+    if(oh === "24/7") return {estado:"aberto", fechaAs:"24h"};
+    var dias = ["Su","Mo","Tu","We","Th","Fr","Sa"];
+    var hoje = d.getDay(), ontem = (hoje+6)%7;
+    var agora = d.getHours()*60 + d.getMinutes();
+    var aberto = null, abertoMin = null, cobreHoje = false, proxima = null;
+    oh.split(";").forEach(function(regra){
+      regra = regra.trim(); if(!regra) return;
+      var cabeca = regra.split(/\d{1,2}:\d{2}/)[0];
+      var set = null;
+      var toks = cabeca.match(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g);
+      if(toks){
+        set = {};
+        (cabeca.match(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su)\b/g)||[]).forEach(function(r){
+          var m = r.match(/(Mo|Tu|We|Th|Fr|Sa|Su)\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su)/);
+          var i = dias.indexOf(m[1]), b = dias.indexOf(m[2]);
+          while(true){ set[i]=1; if(i===b) break; i=(i+1)%7; }
+        });
+        toks.forEach(function(t){ set[dias.indexOf(t)]=1; });
+      }
+      function aplica(dia){ return !set || !!set[dia]; }
+      var tempos = [], re = /(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g, m;
+      while((m = re.exec(regra)) !== null){
+        tempos.push({a:(+m[1])*60+(+m[2]), f:(+m[3])*60+(+m[4])});
+      }
+      if(!tempos.length){
+        if(/\b(off|closed)\b/i.test(regra) && aplica(hoje)) cobreHoje = true;
+        return;
+      }
+      tempos.forEach(function(t){
+        var cruza = t.f <= t.a;
+        var fechaTxt = t.f >= 1440 ? "24h" : fmtMin(t.f);
+        if(aplica(hoje)){
+          cobreHoje = true;
+          if(!cruza && agora >= t.a && agora < t.f){ aberto = fechaTxt; abertoMin = t.f; }
+          if(cruza && agora >= t.a){ aberto = fechaTxt; abertoMin = t.f + 1440; }
+          if(agora < t.a && (proxima === null || t.a < proxima)) proxima = t.a;
+        }
+        if(cruza && aplica(ontem) && agora < t.f){ aberto = fechaTxt; abertoMin = t.f; }
+      });
+    });
+    if(aberto) return {estado:"aberto", fechaAs:aberto, fechaMin:abertoMin, agoraMin:agora};
+    if(cobreHoje) return {estado:"fechado", abreAs: proxima!==null ? fmtMin(proxima) : null};
+    return {estado:"desconhecido"};
+  }
+
+  var gpsStatus = document.getElementById("gpsStatus");
+  var modoAtual = "perto", filtroAtual = "tudo", estadoAtual = "tudo";
+  var ultimoPonto = null, ultimosResultados = [], avisoOrigem = "", buscaSeq = 0;
+  function raioKm(){ return parseFloat(document.getElementById("raioSel").value) || 5; }
+  function distTxt(km){
+    return km < 1 ? Math.round(km*1000) + " m" : km.toFixed(1).replace(".",",") + " km";
+  }
+  function mapsLinksHTML(lat, lon){
+    var cats = [["Restaurantes","restaurantes"],["Bares","bares"],["Discotecas","discotecas"],["Aberto agora","restaurantes abertos agora"]];
+    return cats.map(function(c){
+      return '<a href="https://www.google.com/maps/search/' + encodeURIComponent(c[1]) + '/@' + lat + ',' + lon + ',15z" target="_blank" rel="noopener">' + c[0] + ' no Google Maps</a>';
+    }).join("");
+  }
+  var AMENITY_CAT = {restaurant:"Restaurantes", fast_food:"Restaurantes", cafe:"Cafés", bar:"Bares", pub:"Bares", nightclub:"Discotecas"};
+  function fotoReal(tags){
+    var img = tags.image || "";
+    if(/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(img)) return img;
+    var wc = tags.wikimedia_commons || "";
+    if(/^File:/i.test(wc)) return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(wc.replace(/^File:/i,"")) + "?width=320";
+    return "";
+  }
+  function normalizar(tags, plat, plon, lat, lon){
+    var morada = [tags["addr:street"], tags["addr:housenumber"]].filter(Boolean).join(" ");
+    if(tags["addr:city"]) morada = morada ? morada + ", " + tags["addr:city"] : tags["addr:city"];
+    return {
+      nome:tags.name, categoria:AMENITY_CAT[tags.amenity] || "Cafés",
+      lat:plat, lon:plon, km:haversineKm(lat, lon, plat, plon),
+      morada:morada, horario:tags.opening_hours || "",
+      cozinha:(tags.cuisine || "").replace(/;/g,", "),
+      telefone:tags.phone || tags["contact:phone"] || "",
+      site:/^https?:\/\//i.test(tags.website || tags["contact:website"] || "") ? (tags.website || tags["contact:website"]) : "",
+      foto:fotoReal(tags)
+    };
+  }
+  function buscarNominatim(lat, lon, raio){
+    var dLat = raio/111, dLon = raio/(111*Math.cos(lat*Math.PI/180));
+    var viewbox = (lon-dLon) + "," + (lat+dLat) + "," + (lon+dLon) + "," + (lat-dLat);
+    var consultas = [{cat:"Restaurantes",q:"restaurant"},{cat:"Cafés",q:"cafe"},{cat:"Bares",q:"bar"},{cat:"Discotecas",q:"nightclub"},{cat:"Cafés",q:"bakery"}];
+    var vistos = {}, todos = [], falhas = 0, cadeia = Promise.resolve();
+    consultas.forEach(function(c){
+      cadeia = cadeia.then(function(){
+        var url = "https://nominatim.openstreetmap.org/search?q=" + encodeURIComponent(c.q)
+          + "&format=jsonv2&limit=40&extratags=1&addressdetails=1&bounded=1&viewbox=" + viewbox;
+        return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function(lista){
+            (lista||[]).forEach(function(item){
+              if(!item.name) return;
+              var chave = item.osm_type + item.osm_id;
+              if(vistos[chave]) return; vistos[chave] = 1;
+              var extra = item.extratags || {};
+              var tags = {name:item.name, amenity:"restaurant", opening_hours:extra.opening_hours||"",
+                cuisine:extra.cuisine||"", phone:extra.phone||extra["contact:phone"]||"", website:extra.website||extra["contact:website"]||"",
+                image:extra.image||"", wikimedia_commons:extra.wikimedia_commons||""};
+              var x = normalizar(tags, parseFloat(item.lat), parseFloat(item.lon), lat, lon);
+              x.categoria = c.cat;
+              x.morada = item.display_name ? item.display_name.split(",").slice(1,4).join(",").trim() : x.morada;
+              if(x.km <= raio*1.2) todos.push(x);
+            });
+          }).catch(function(){ falhas++; });
+      });
+    });
+    return cadeia.then(function(){
+      if(falhas === consultas.length) throw new Error("sem ligação à fonte");
+      todos.sort(function(a,b){ return a.km - b.km; });
+      return todos.slice(0, 80);
+    });
+  }
+  function buscarLocais(lat, lon){
+    var raio = raioKm();
+    return buscarNominatim(lat, lon, raio);
+  }
+  function thumbHTML(x){
+    if(x.foto) return '<div class="place-thumb" data-detalhe="'+esc(x.nome)+'"><img src="'+esc(x.foto)+'" alt="Foto de '+esc(x.nome)+'" loading="lazy" onerror="this.remove()">'
+      + '<span class="foto-tag">Foto da casa</span></div>';
+    return '<div class="place-thumb" data-detalhe="'+esc(x.nome)+'"><span class="mono">'+esc(iniciais(x.nome))+'</span>'
+      + '<span class="foto-tag">Foto por enviar</span></div>';
+  }
+  function cartaoHTML(x, d){
+    var est = estadoHorario(x.horario, d);
+    var pill = est.estado === "aberto"
+      ? '<span class="pill open"><i></i>Aberto agora' + (est.fechaAs ? ' · fecha às ' + esc(est.fechaAs) : '') + '</span>'
+      : est.estado === "fechado"
+        ? '<span class="pill closed"><i></i>Fechado' + (est.abreAs ? ' · abre às ' + esc(est.abreAs) : '') + '</span>'
+        : '<span class="pill"><i></i>Horário por confirmar</span>';
+    var deOnde = ultimoPonto && ultimoPonto.origem === "gps" ? "de ti" : "do centro de " + CIDADES[cidadeAtual].nome;
+    var q = encodeURIComponent(x.nome + (x.morada ? " " + x.morada : ""));
+    var reservavel = x.categoria === "Restaurantes" || x.categoria === "Bares" || x.categoria === "Cafés";
+    return '<article class="place-card">'
+      + thumbHTML(x)
+      + '<div class="place-body">'
+      + '<span class="tag">' + esc(x.categoria) + (x.cozinha ? ' · ' + esc(x.cozinha.replace(/_/g," ")) : '') + '</span>'
+      + '<button type="button" class="abrir" data-detalhe="'+esc(x.nome)+'" aria-label="Abrir página de '+esc(x.nome)+'"><h4>' + esc(x.nome) + '</h4></button>'
+      + (x.morada ? '<p class="addr">' + esc(x.morada) + '</p>' : '')
+      + '<span class="dist-badge">' + distTxt(x.km) + ' ' + esc(deOnde) + '</span>'
+      + pill
+      + (x.horario ? '<p class="oh">Horário registado: ' + esc(x.horario) + '</p>' : '')
+      + '<div class="links">'
+      +   '<a href="#" data-detalhe="'+esc(x.nome)+'">Página da casa</a>'
+      +   (reservavel ? '<a href="#reservas" data-reservar="'+esc(x.nome)+'" data-reservar-cat="'+esc(x.categoria)+'" data-reservar-tel="'+esc(x.telefone||"")+'">Reservar</a>' : '')
+      +   (x.telefone ? '<a href="tel:' + esc(x.telefone.replace(/\s+/g,"")) + '">Ligar</a>' : '')
+      +   '<a href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Google Maps</a>'
+      +   '<a href="https://www.google.com/maps/dir/?api=1&destination=' + x.lat + ',' + x.lon + '" target="_blank" rel="noopener">Como chegar</a>'
+      + '</div></div></article>';
+  }
+  function mostrarResultados(){
+    var d = nowLisbon();
+    var hh = String(d.getHours()).padStart(2,"0"), mm = String(d.getMinutes()).padStart(2,"0");
+    var comEstado = ultimosResultados.map(function(x){ return {x:x, est:estadoHorario(x.horario, d)}; });
+    var nAb = comEstado.filter(function(o){ return o.est.estado==="aberto"; }).length;
+    var nFe = comEstado.filter(function(o){ return o.est.estado==="fechado"; }).length;
+    var nPc = comEstado.length - nAb - nFe;
+    var onde = ultimoPonto && ultimoPonto.origem === "gps"
+      ? "à tua volta" : "à volta do centro de " + CIDADES[cidadeAtual].nome;
+    var abertoPerto = comEstado.filter(function(o){ return o.est.estado==="aberto"; })[0];
+    var fechaBreve = comEstado.filter(function(o){
+      return o.est.estado==="aberto" && o.est.fechaMin!=null && o.est.fechaMin - o.est.agoraMin <= 60 && o.est.fechaMin - o.est.agoraMin > 0;
+    }).length;
+    document.getElementById("resumoVolta").innerHTML =
+      '<span class="chip2 ab"><span class="dot2"></span><span><strong>'+nAb+'</strong> abertos</span></span>'
+      + '<span class="chip2 fe"><span class="dot2"></span><span><strong>'+nFe+'</strong> fechados</span></span>'
+      + '<span class="chip2"><span class="dot2"></span><span><strong>'+nPc+'</strong> por confirmar</span></span>'
+      + '<span class="chip2 wide"><span>Raio <strong>'+raioKm()+' km</strong> '+esc(onde)+' · '+hh+':'+mm+'</span></span>'
+      + (abertoPerto ? '<span class="chip2 wide"><span>Aberto mais perto: <strong>'+esc(abertoPerto.x.nome)+'</strong> a <strong>'+distTxt(abertoPerto.x.km)+'</strong></span></span>' : '')
+      + (fechaBreve ? '<span class="chip2 wide"><span><strong>'+fechaBreve+'</strong> fecha(m) na próxima hora</span></span>' : '');
+    var heroR = document.getElementById("heroResumo");
+    if(heroR) heroR.textContent = CIDADES[cidadeAtual].nome + ": " + nAb + " aberto(s) agora " + onde
+      + (abertoPerto ? " · mais perto: " + abertoPerto.x.nome + " a " + distTxt(abertoPerto.x.km) : "")
+      + " · " + nFe + " fechado(s) · distâncias em km abaixo.";
+    var lista = comEstado.filter(function(o){
+      return (filtroAtual === "tudo" || o.x.categoria === filtroAtual)
+        && (estadoAtual === "tudo" || o.est.estado === estadoAtual);
+    }).map(function(o){ return o.x; });
+    var abertos = lista.filter(function(x){ return estadoHorario(x.horario, d).estado === "aberto"; });
+    var caixa = document.getElementById("nearbyList");
+    if(modoAtual === "agora" && estadoAtual === "tudo"){
+      if(abertos.length){
+        gpsStatus.textContent = avisoOrigem + abertos.length + " local(is) com horário confirmado aberto(s) agora " + onde + ", do mais perto para o mais longe:";
+        caixa.innerHTML = abertos.slice(0,24).map(function(x){ return cartaoHTML(x, d); }).join("");
+      } else {
+        gpsStatus.textContent = avisoOrigem + "Nenhum local com horário confirmado aberto agora " + onde
+          + " neste raio. Estes estão perto, mas sem horário confirmado na fonte — confirma no Google Maps:";
+        caixa.innerHTML = lista.slice(0, 12).map(function(x){ return cartaoHTML(x, d); }).join("");
+      }
+    } else {
+      gpsStatus.textContent = avisoOrigem + lista.length + " local(is) " + onde
+        + ", do mais perto para o mais longe, com distância em quilómetros"
+        + (abertos.length ? " · " + abertos.length + " aberto(s) agora com horário confirmado." : ".");
+      caixa.innerHTML = lista.slice(0, 24).map(function(x){ return cartaoHTML(x, d); }).join("")
+        || '<p class="src-note">Sem resultados com estes filtros neste raio. Muda o filtro, aumenta o raio ou abre o Google Maps aqui em baixo.</p>';
+    }
+    var todosAbertos = ultimosResultados.filter(function(x){
+      return estadoHorario(x.horario, d).estado === "aberto";
+    });
+    document.getElementById("openNowText").textContent = todosAbertos.length
+      ? todosAbertos.length + " local(is) com horário confirmado aberto(s) agora " + onde + ":"
+      : "Nenhum local com horário confirmado aberto agora " + onde + " neste raio. Carrega em Agora ou aumenta o raio — sem horário na fonte, nunca inventamos que está aberto.";
+    document.getElementById("openNowList").innerHTML =
+      todosAbertos.slice(0, 12).map(function(x){ return cartaoHTML(x, d); }).join("");
+    document.getElementById("openNowList").className = "results";
+    renderSlots();
+  }
+  function executarBusca(){
+    if(!ultimoPonto) return;
+    var seq = ++buscaSeq;
+    gpsStatus.textContent = avisoOrigem + "A procurar restaurantes, cafés, bares e discotecas à volta…";
+    document.getElementById("mapsLinks").innerHTML = mapsLinksHTML(ultimoPonto.lat, ultimoPonto.lon);
+    buscarLocais(ultimoPonto.lat, ultimoPonto.lon).then(function(lista){
+      if(seq !== buscaSeq) return;
+      ultimosResultados = lista;
+      document.getElementById("srcNote").hidden = false;
+      mostrarResultados();
+    }).catch(function(){
+      if(seq !== buscaSeq) return;
+      ultimosResultados = [];
+      document.getElementById("nearbyList").innerHTML = "";
+      document.getElementById("resumoVolta").innerHTML = "";
+      gpsStatus.textContent = avisoOrigem + "Não foi possível ligar à fonte de locais agora. "
+        + "Usa os botões do Google Maps aqui em baixo para veres o que há à volta — e tenta outra vez daqui a pouco.";
+    });
+  }
+  function procurarCidadeAtual(modo){
+    modoAtual = modo || "perto";
+    var c = CIDADES[cidadeAtual];
+    ultimoPonto = {lat:c.lat, lon:c.lon, origem:"cidade"};
+    avisoOrigem = "";
+    executarBusca();
+  }
+  function procurar(modo){
+    modoAtual = modo;
+    document.getElementById("perto").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    function fallbackCidade(motivo){
+      var c = CIDADES[cidadeAtual];
+      ultimoPonto = {lat:c.lat, lon:c.lon, origem:"cidade"};
+      avisoOrigem = motivo + " A mostrar à volta do centro de " + c.nome + ". ";
+      executarBusca();
+    }
+    if(!("geolocation" in navigator)){
+      fallbackCidade("Este aparelho não suporta localização.");
+      return;
+    }
+    gpsStatus.textContent = "A pedir a localização do telemóvel…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      var melhor = null, melhorKm = Infinity;
+      TODAS_CIDADES.forEach(function(c){
+        var km = haversineKm(lat, lon, c[1], c[2]);
+        if(km < melhorKm){ melhorKm = km; melhor = c; }
+      });
+      var key = registarCidade(melhor[0], melhor[1], melhor[2]);
+      setCity(key, "gps");
+      ultimoPonto = {lat:lat, lon:lon, origem:"gps"};
+      avisoOrigem = "GPS: estás a " + distTxt(melhorKm) + " de " + melhor[0] + " — fundo e agenda de " + melhor[0] + ". ";
+      executarBusca();
+    }, function(err){
+      fallbackCidade(err.code === 1
+        ? "Localização não autorizada — liga o GPS para resultados mesmo à tua volta."
+        : "Não foi possível obter a localização agora.");
+    }, {enableHighAccuracy:true, timeout:12000, maximumAge:60000});
+  }
+  document.getElementById("btnAgoraHero").addEventListener("click", function(){ procurar("agora"); });
+  document.getElementById("btnPertoHero").addEventListener("click", function(){ procurar("perto"); });
+  document.getElementById("btnAgora").addEventListener("click", function(){ procurar("agora"); });
+  document.getElementById("btnPerto").addEventListener("click", function(){ procurar("perto"); });
+  document.getElementById("gpsBtn2").addEventListener("click", function(){ procurar("agora"); });
+  document.getElementById("bottomAgora").addEventListener("click", function(){ procurar("agora"); });
+  document.getElementById("gpsCityBtn").addEventListener("click", function(){ procurar("perto"); });
+  document.getElementById("allCitiesGps").addEventListener("click", function(){ procurar("perto"); });
+  document.querySelectorAll("[data-filter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      filtroAtual = b.getAttribute("data-filter");
+      document.querySelectorAll("[data-filter]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      if(ultimosResultados.length) mostrarResultados();
+    });
+  });
+  document.querySelectorAll("[data-estado]").forEach(function(b){
+    b.addEventListener("click", function(){
+      estadoAtual = b.getAttribute("data-estado");
+      document.querySelectorAll("[data-estado]").forEach(function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      if(ultimosResultados.length) mostrarResultados();
+    });
+  });
+  document.getElementById("raioSel").addEventListener("change", function(){
+    if(ultimoPonto) executarBusca();
+  });
+
+
+  /* ---------- Página própria da casa + Reservas (pendente) ---------- */
+  var detalheEl = document.getElementById("detalhe");
+  function pillEstado(est){
+    return est.estado === "aberto"
+      ? '<span class="pill open"><i></i>Aberto agora' + (est.fechaAs ? ' · fecha às ' + esc(est.fechaAs) : '') + '</span>'
+      : est.estado === "fechado"
+        ? '<span class="pill closed"><i></i>Fechado' + (est.abreAs ? ' · abre às ' + esc(est.abreAs) : '') + '</span>'
+        : '<span class="pill"><i></i>Horário por confirmar</span>';
+  }
+  function abrirDetalhe(casa){
+    /* casa: {nome,categoria,morada,horario,km,lat,lon,telefone,site,foto,galeria,vip,destaque,menu,eventos,promocoes,abre,fecha} */
+    var d = nowLisbon();
+    var est = casa.horario ? estadoHorario(casa.horario, d)
+      : (casa.abre && casa.fecha
+          ? (isOpen(casa,d) ? {estado:"aberto",fechaAs:casa.fecha} : {estado:"fechado",abreAs:casa.abre})
+          : {estado:"desconhecido"});
+    var deOnde = ultimoPonto && ultimoPonto.origem === "gps" ? "de ti" : "do centro de " + CIDADES[cidadeAtual].nome;
+    document.getElementById("detalheCat").textContent = casa.categoria + " · " + CIDADES[cidadeAtual].nome + (casa.vip ? " · VIP" : "");
+    document.getElementById("detalheNome").innerHTML = esc(casa.nome) + (casa.verificada ? ' ' + SELO_VERIFICADO : '');
+    document.getElementById("detalheMeta").textContent = casa.morada || casa.local || CIDADES[cidadeAtual].nome;
+    document.getElementById("detalheEstado").innerHTML = pillEstado(est)
+      + (casa.km != null ? ' &nbsp;<span class="dist-badge" style="border:1px solid rgba(201,164,92,.55);color:var(--gold2);padding:3px 10px">'+distTxt(casa.km)+' '+esc(deOnde)+'</span>' : '');
+    document.getElementById("detalheLogo").innerHTML = casa.foto
+      ? '<img src="'+esc(casa.foto)+'" alt="Logótipo/foto de '+esc(casa.nome)+'" onerror="this.remove()">'
+      : '<span class="mono">'+esc(iniciais(casa.nome))+'</span>';
+    var fotos = [];
+    if(casa.foto) fotos.push(casa.foto);
+    (casa.galeria || []).forEach(function(f){ if(f && fotos.indexOf(f)<0) fotos.push(f); });
+    var gal = fotos.map(function(f){
+      return '<div class="g"><img src="'+esc(f)+'" alt="Fotografia de '+esc(casa.nome)+'" loading="lazy" onerror="this.parentNode.remove()"><span class="cap">Foto da casa</span></div>';
+    }).join("");
+    for(var i=fotos.length;i<3;i++){
+      gal += '<div class="g"><span class="ini">'+esc(iniciais(casa.nome))+'</span><span class="cap">Foto da empresa · espaço reservado</span></div>';
+    }
+    document.getElementById("detalheGaleria").innerHTML = gal;
+    if(!fotos.length){
+      document.getElementById("detalheGaleria").innerHTML += '<p style="grid-column:1/-1;color:var(--muted)">És desta casa? Envia a tua foto/logótipo oficial para <a href="mailto:agendalocal2027@gmail.com?subject='+encodeURIComponent("Foto/logótipo — "+casa.nome)+'" style="color:var(--gold2)">agendalocal2027@gmail.com</a> e nós pomos aqui, com a tua permissão.</p>';
+    }
+    document.getElementById("detalheHorario").innerHTML =
+      '<p>'+pillEstado(est)+'</p>'
+      + (casa.horario ? '<p style="margin-top:12px">Horário registado: <strong style="color:var(--ink)">'+esc(casa.horario)+'</strong></p>'
+         : casa.abre && casa.fecha ? '<p style="margin-top:12px">Abre às <strong style="color:var(--ink)">'+esc(casa.abre)+'</strong> · fecha às <strong style="color:var(--ink)">'+esc(casa.fecha)+'</strong></p>'
+         : '<p style="margin-top:12px">Horário ainda não registado nesta fonte — confirma no Google Maps ou liga à casa. Nunca inventamos que está aberto.</p>')
+      + (casa.km != null ? '<p style="margin-top:12px">Distância: <strong style="color:var(--gold2)">'+distTxt(casa.km)+'</strong> '+esc(deOnde)+'.</p>' : '');
+    var q = encodeURIComponent(casa.nome + " " + (casa.morada || CIDADES[cidadeAtual].nome));
+    document.getElementById("detalheContacto").innerHTML =
+      (casa.morada || casa.local ? '<p>'+esc(casa.morada || casa.local)+'</p>' : '')
+      + (casa.telefone ? '<p style="margin-top:10px">Telefone: <a href="tel:'+esc(String(casa.telefone).replace(/\s+/g,""))+'" style="color:var(--gold2)">'+esc(casa.telefone)+'</a></p>'
+         : '<p style="margin-top:10px">Telefone não registado nesta fonte.</p>')
+      + (/^https?:\/\//i.test(casa.site || "") ? '<p style="margin-top:10px"><a href="'+esc(casa.site)+'" target="_blank" rel="noopener" style="color:var(--gold2)">Site da casa</a></p>' : '')
+      + '<div class="detalhe-acoes" style="margin-top:20px">'
+      + (casa.lat != null ? '<a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination='+casa.lat+','+casa.lon+'" target="_blank" rel="noopener">Como chegar</a>' : '')
+      + '<a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query='+q+'" target="_blank" rel="noopener">Google Maps</a></div>';
+    var vipBox = document.getElementById("detalheVip");
+    if(casa.vip){
+      var listaVip = function(titulo, itens){
+        return itens && itens.length ? '<h3 style="margin-top:22px">'+titulo+'</h3><ul>'+itens.map(function(i){ return '<li>'+esc(i)+'</li>'; }).join("")+'</ul>' : '';
+      };
+      vipBox.innerHTML = '<span class="vip-badge">Empresa VIP</span>'
+        + '<h3 style="margin-top:16px">Menu, eventos &amp; <em>promoções</em></h3>'
+        + (casa.destaque ? '<p><strong style="color:var(--ink)">Em destaque:</strong> '+esc(casa.destaque)+'</p>' : '')
+        + listaVip("Menu / pratos & produtos", casa.menu)
+        + listaVip("Eventos", casa.eventos)
+        + listaVip("Promoções", casa.promocoes)
+        + (!casa.destaque && !(casa.menu||[]).length && !(casa.eventos||[]).length && !(casa.promocoes||[]).length
+            ? '<p>Esta casa VIP ainda não publicou menu, eventos ou promoções.</p>' : '');
+    } else {
+      vipBox.innerHTML = '<span class="vip-badge">Só VIP</span>'
+        + '<h3 style="margin-top:16px">Menu, eventos &amp; <em>promoções</em></h3>'
+        + '<p>A listagem normal mostra logótipo/foto da casa, horas, distância e reserva. '
+        + 'Partilhar pratos, produtos e promoções para vender é só para <strong style="color:var(--ink)">empresas VIP pagantes</strong>, '
+        + 'em destaque para trazer mais gente. És desta casa? Adere como VIP e publica aqui o teu menu e as tuas promoções.</p>'
+        + '<p style="margin-top:20px"><a class="btn btn-gold" href="#conta" id="detalheVipCta">Quero ser VIP</a></p>';
+      var cta = document.getElementById("detalheVipCta");
+      if(cta) cta.addEventListener("click", fecharDetalhe);
+    }
+    document.getElementById("detalheAcoes").innerHTML =
+      '<a class="btn btn-gold" href="#reservas" data-reservar="'+esc(casa.nome)+'" data-reservar-cat="'+esc(casa.categoria)+'" data-reservar-tel="'+esc(casa.telefone||"")+'">Reservar nesta casa</a>'
+      + (casa.telefone ? '<a class="btn btn-line" href="tel:'+esc(String(casa.telefone).replace(/\s+/g,""))+'">Ligar</a>' : '');
+    detalheEl.hidden = false;
+    detalheEl.classList.add("on");
+    detalheEl.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function fecharDetalhe(){
+    detalheEl.classList.remove("on");
+    detalheEl.hidden = true;
+    document.body.style.overflow = "";
+  }
+  document.getElementById("detalheVoltar").addEventListener("click", fecharDetalhe);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && detalheEl.classList.contains("on")) fecharDetalhe(); });
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-detalhe],[data-detalhe-empresa]");
+    if(el){
+      e.preventDefault();
+      var nome = el.getAttribute("data-detalhe") || el.getAttribute("data-detalhe-empresa");
+      var casa = ultimosResultados.filter(function(x){ return x.nome === nome; })[0]
+        || EMPRESAS.filter(function(x){ return x.nome === nome; })[0];
+      if(casa){
+        var copia = {};
+        for(var k in casa) copia[k] = casa[k];
+        if(copia.km == null && ultimoPonto && copia.lat != null) copia.km = haversineKm(ultimoPonto.lat, ultimoPonto.lon, copia.lat, copia.lon);
+        abrirDetalhe(copia);
+      }
+      return;
+    }
+    var r = e.target.closest("[data-reservar]");
+    if(r){
+      fecharDetalhe();
+      prepararReserva(r.getAttribute("data-reservar"), r.getAttribute("data-reservar-cat"), r.getAttribute("data-reservar-tel"));
+    }
+  });
+
+  /* Reservas: pedido PENDENTE até a empresa confirmar — sem confirmação automática */
+  var reservaFeedback = document.getElementById("reservaFeedback");
+  function prepararReserva(nome, categoria, telefoneCasa){
+    document.getElementById("rLocal").value = nome || "";
+    document.getElementById("rCidade").value = CIDADES[cidadeAtual].nome;
+    document.getElementById("reservaLocalNome").textContent = nome || "Escolhe um restaurante ou bar acima";
+    document.getElementById("reservaLocalInfo").textContent = (categoria ? categoria + " · " : "") + CIDADES[cidadeAtual].nome
+      + " — preenche nome, telefone, data, hora e pessoas. O pedido fica pendente até a empresa confirmar diretamente contigo.";
+    var ligar = document.getElementById("reservaLigarBtn");
+    if(telefoneCasa){ ligar.hidden = false; ligar.href = "tel:" + String(telefoneCasa).replace(/\s+/g,""); ligar.textContent = "Ligar à casa"; }
+    else ligar.hidden = true;
+    reservaFeedback.textContent = "";
+  }
+  (function reservaMinData(){
+    var d = nowLisbon();
+    var iso = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    document.getElementById("rData").min = iso;
+    document.getElementById("rData").value = iso;
+    document.getElementById("rCidade").value = CIDADES[cidadeAtual].nome;
+  })();
+  function gerarReserva(){
+    var local = document.getElementById("rLocal").value.trim();
+    var nome = document.getElementById("rNome").value.trim();
+    var tel = document.getElementById("rTelefone").value.trim();
+    var data = document.getElementById("rData").value;
+    var hora = document.getElementById("rHora").value;
+    var pessoas = parseInt(document.getElementById("rPessoas").value, 10);
+    var cidade = document.getElementById("rCidade").value.trim();
+    var pedido = document.getElementById("rPedido").value.trim();
+    if(!local){ reservaFeedback.textContent = "Escolhe primeiro o restaurante/bar (botão Reservar em cada cartão)."; return null; }
+    if(!nome){ reservaFeedback.textContent = "Escreve o teu nome para a reserva."; return null; }
+    if(!tel){ reservaFeedback.textContent = "Deixa o teu telefone — é por aí que a empresa confirma."; return null; }
+    if(!data){ reservaFeedback.textContent = "Escolhe a data da reserva."; return null; }
+    if(!hora){ reservaFeedback.textContent = "Escolhe a hora da reserva."; return null; }
+    if(!pessoas || pessoas < 1){ reservaFeedback.textContent = "Indica o número de pessoas."; return null; }
+    reservaFeedback.textContent = "";
+    var dp = data.split("-");
+    var linhas = [
+      "PEDIDO DE RESERVA — ESTADO: PENDENTE (aguarda confirmação da empresa)",
+      "Casa: " + local + (cidade ? " · " + cidade : ""),
+      "Nome: " + nome,
+      "Telefone: " + tel,
+      "Data: " + dp[2] + "/" + dp[1] + "/" + dp[0],
+      "Hora: " + hora,
+      "Pessoas: " + pessoas
+    ];
+    if(pedido) linhas.push("Pedido especial: " + pedido);
+    linhas.push("Sei que esta reserva só fica confirmada quando a empresa me confirmar diretamente. Não há confirmação automática.");
+    var msg = linhas.join("\n");
+    document.getElementById("reservaOut").textContent = msg;
+    return msg;
+  }
+  document.getElementById("reservaForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(gerarReserva()) reservaFeedback.textContent = "Pedido gerado — estado PENDENTE. Envia por e-mail ou copia e manda à casa; só fica confirmado quando a empresa te confirmar.";
+  });
+  document.getElementById("reservaEmailBtn").addEventListener("click", function(){
+    var msg = gerarReserva(); if(!msg) return;
+    var local = document.getElementById("rLocal").value.trim();
+    var a = document.createElement("a");
+    a.href = "mailto:agendalocal2027@gmail.com?subject=" + encodeURIComponent("Reserva PENDENTE — " + local)
+      + "&body=" + encodeURIComponent(msg);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    reservaFeedback.textContent = "A abrir o teu e-mail com o pedido PENDENTE — aguarda a confirmação da empresa, não há confirmação automática.";
+  });
+  document.getElementById("reservaCopyBtn").addEventListener("click", function(){
+    var msg = gerarReserva(); if(!msg) return;
+    function done(){ reservaFeedback.textContent = "Pedido copiado — estado PENDENTE até a empresa confirmar. Cola numa mensagem para a casa."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = msg; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(err){ reservaFeedback.textContent = "Seleciona o texto do pedido e copia manualmente."; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* Ao abrir: mostrar logo o que há à volta da cidade escolhida (Lisboa e todas as outras ao trocar) */
+  setCity(cidadeAtual, "manual");
+  procurarCidadeAtual("perto");
+
+  /* ---------- Conta / mensagem ---------- */
+  var msgOut = document.getElementById("msgOut");
+  var feedback = document.getElementById("formFeedback");
+  var fotoInput = document.getElementById("fFoto");
+  fotoInput.addEventListener("change", function(){
+    var prev = document.getElementById("fotoPrev");
+    if(fotoInput.files && fotoInput.files[0]){
+      var leitor = new FileReader();
+      leitor.onload = function(e){ prev.src = e.target.result; prev.classList.add("on"); };
+      leitor.readAsDataURL(fotoInput.files[0]);
+    } else { prev.removeAttribute("src"); prev.classList.remove("on"); }
+  });
+  function gerarMensagem(){
+    var responsavel = document.getElementById("fResponsavel").value.trim();
+    var nome = document.getElementById("fNome").value.trim();
+    var contacto = document.getElementById("fContacto").value.trim();
+    if(!responsavel){ feedback.textContent = "Escreve o teu nome para gerar a mensagem."; return null; }
+    if(!nome){ feedback.textContent = "Escreve o nome da empresa para gerar a mensagem."; return null; }
+    if(!contacto){ feedback.textContent = "Deixa o teu contacto para podermos confirmar contigo."; return null; }
+    feedback.textContent = "";
+    var cat = document.getElementById("fCategoria").value;
+    var cidade = document.getElementById("fCidade").value;
+    var evento = document.getElementById("fEvento").value.trim();
+    var dataEv = document.getElementById("fData").value;
+    var local = document.getElementById("fLocal").value.trim();
+    var destaque = document.getElementById("fDestaque").value.trim();
+    var abre = document.getElementById("fAbre").value, fecha = document.getElementById("fFecha").value;
+    var notas = document.getElementById("fNotas").value.trim();
+    var foto = fotoInput.files && fotoInput.files[0] ? fotoInput.files[0].name : "";
+    var linhas = [
+      "Olá! Quero registar a minha empresa na Agenda Local.",
+      "Nome: " + responsavel,
+      "Empresa: " + nome,
+      "Categoria: " + cat,
+      "Cidade: " + cidade
+    ];
+    if(evento) linhas.push("Evento a divulgar: " + evento);
+    if(dataEv){
+      var dp = dataEv.split("-");
+      linhas.push("Data do evento: " + dp[2] + "/" + dp[1] + "/" + dp[0]);
+    }
+    if(local) linhas.push("Localidade/morada: " + local);
+    if(destaque) linhas.push("Quero destacar: " + destaque);
+    if(abre && fecha) linhas.push("Horário: abre às " + abre + ", fecha às " + fecha);
+    if(foto) linhas.push("Foto: " + foto + " (junto a foto em anexo)");
+    linhas.push("Contacto: " + contacto);
+    if(notas) linhas.push("Notas: " + notas);
+    linhas.push("Sei que o registo normal é GRÁTIS e fica PENDENTE até vocês confirmarem os dados da empresa. Se eu escolher VIP (25 €/mês, sem fidelização, cancelo quando quiser), enviam-me os dados da conta para transferência.");
+    var msg = linhas.join("\n");
+    msgOut.textContent = msg;
+    return msg;
+  }
+  document.getElementById("joinForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(gerarMensagem()){ feedback.textContent = "Mensagem pronta — registo grátis, PENDENTE até confirmarmos os dados. Envia por e-mail para agendalocal2027@gmail.com e junta a foto/logótipo em anexo."; }
+  });
+  document.getElementById("emailBtn").addEventListener("click", function(){
+    var msg = gerarMensagem(); if(!msg) return;
+    var nome = document.getElementById("fNome").value.trim();
+    var a = document.createElement("a");
+    a.href = "mailto:agendalocal2027@gmail.com?subject=" +
+      encodeURIComponent("Registo na Agenda Local — " + nome) +
+      "&body=" + encodeURIComponent(msg);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    feedback.textContent = "A abrir o teu e-mail para agendalocal2027@gmail.com — junta a foto/logótipo em anexo antes de enviares. Registo grátis, PENDENTE até confirmação.";
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var msg = gerarMensagem(); if(!msg) return;
+    function done(){ feedback.textContent = "Mensagem copiada. Cola num e-mail para agendalocal2027@gmail.com, junta a foto/logótipo e aguarda a confirmação — registo grátis, pendente até confirmarmos."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = msg; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ feedback.textContent = "Seleciona o texto da mensagem e copia manualmente."; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
